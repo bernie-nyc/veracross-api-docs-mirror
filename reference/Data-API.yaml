@@ -75,6 +75,9 @@ tags:
 - name: Contact Info
 - name: Convert Parent Account to Staff Account
 - name: Courses
+- name: 'Cover: Events'
+- name: 'Cover: Request Affected Classes'
+- name: 'Cover: Requests'
 - name: 'Development: Constituents'
 - name: 'Development: Gifts'
 - name: 'Directory Preferences: Household'
@@ -9602,250 +9605,6 @@ paths:
       security:
       - access_token:
         - person_roles:read
-  /person_reference_number:
-    post:
-      tags:
-      - Person Reference Number
-      summary: Create Person Reference Number
-      description: 'Default criteria:
-
-
-        - `REFERENCE TYPE: System Type` is not in (1, 2)'
-      operationId: create_person_reference_number
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                data:
-                  type: object
-                  properties:
-                    person_id:
-                      type: integer
-                      description: Person ID
-                    type:
-                      type: integer
-                      description: Reference Type
-                    value:
-                      type: string
-                      description: Reference Value
-                      maxLength: 200
-                    notes:
-                      type: string
-                      description: Notes
-                      maxLength: 200
-                  required:
-                  - person_id
-                  - type
-              required:
-              - data
-      responses:
-        '201':
-          description: Created
-          headers:
-            X-API-Revision:
-              description: API Revision
-              schema:
-                type: string
-              required: true
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: object
-                    properties: {}
-                    required:
-                    - id
-                required:
-                - data
-        4XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-        5XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-      security:
-      - access_token:
-        - person_reference_number:create
-    get:
-      tags:
-      - Person Reference Number
-      summary: List Person Reference Number
-      description: 'Default criteria:
-
-
-        - `REFERENCE TYPE: System Type` is not in (1, 2)'
-      operationId: list_person_reference_number
-      parameters:
-      - name: person_id
-        in: query
-        description: Person ID
-        schema:
-          type: integer
-      - name: type
-        in: query
-        description: Reference Type
-        schema:
-          type: integer
-      responses:
-        '200':
-          description: OK
-          headers:
-            X-API-Revision:
-              description: API Revision
-              schema:
-                type: string
-              required: true
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                        person_id:
-                          type: integer
-                          description: Person ID
-                        type:
-                          type: integer
-                          description: Reference Type
-                        value:
-                          type: string
-                          description: Reference Value
-                          maxLength: 200
-                        notes:
-                          type: string
-                          description: Notes
-                          maxLength: 200
-                      required:
-                      - id
-                      - person_id
-                      - type
-                      - value
-                      - notes
-                  value_lists:
-                    type: array
-                    description: Present only with header `X-API-Value-Lists = include`
-                    readOnly: true
-                    items:
-                      type: object
-                      properties:
-                        fields:
-                          type: array
-                          description: An array of field names from `data` that this value list goes with
-                          items:
-                            type: string
-                            enum:
-                            - type
-                        items:
-                          type: array
-                          description: An array of value list items whose `id` field matches the value in the response data
-                          items:
-                            type: object
-                            properties:
-                              description:
-                                type: string
-                              category:
-                                type: integer
-                              sort_key:
-                                type: integer
-                              obsolete:
-                                type: boolean
-                            required:
-                            - id
-                            - description
-                            - sort_key
-                        categories:
-                          type: array
-                          description: An array of "category" objects, which allow you to partition the value list items according to their category field
-                          items:
-                            type: object
-                            properties:
-                              description:
-                                type: string
-                              sort_key:
-                                type: integer
-                            required:
-                            - id
-                            - description
-                            - sort_key
-                      required:
-                      - fields
-                      - items
-                      - categories
-                required:
-                - data
-        4XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-        5XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-      security:
-      - access_token:
-        - person_reference_number:list
   /person_reference_number/{id}:
     delete:
       tags:
@@ -9956,12 +9715,16 @@ paths:
                         type: string
                         description: Notes
                         maxLength: 200
+                      status:
+                        type: integer
+                        description: Status
                     required:
                     - id
                     - person_id
                     - type
                     - value
                     - notes
+                    - status
                   value_lists:
                     type: array
                     description: Present only with header `X-API-Value-Lists = include`
@@ -9976,6 +9739,7 @@ paths:
                             type: string
                             enum:
                             - type
+                            - status
                         items:
                           type: array
                           description: An array of value list items whose `id` field matches the value in the response data
@@ -10090,6 +9854,9 @@ paths:
                       type: string
                       description: Notes
                       maxLength: 200
+                    status:
+                      type: integer
+                      description: Status
               required:
               - data
       responses:
@@ -78563,117 +78330,6 @@ paths:
       security:
       - access_token:
         - exams.candidates:list
-  /student_logistics/categories:
-    get:
-      tags:
-      - 'Student Logistics Requests: Categories'
-      summary: 'List Student Logistics Requests: Categories'
-      operationId: list_student_logistics_requests_categories
-      parameters:
-      - name: display_category
-        in: query
-        description: Display
-        schema:
-          type: boolean
-      - name: display_reasons
-        in: query
-        description: Display Reasons?
-        schema:
-          type: boolean
-      responses:
-        '200':
-          description: OK
-          headers:
-            X-API-Revision:
-              description: API Revision
-              schema:
-                type: string
-              required: true
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                        description:
-                          type: string
-                          description: Description
-                          maxLength: 100
-                        overall_instructions:
-                          type: string
-                          description: Overall Instructions
-                          maxLength: 1000
-                        notes_instructions:
-                          type: string
-                          description: Notes Instructions
-                          maxLength: 1000
-                        sort_key:
-                          type: integer
-                          description: Sort Key
-                        display_category:
-                          type: boolean
-                          description: Display
-                        display_reasons:
-                          type: boolean
-                          description: Display Reasons?
-                      required:
-                      - id
-                      - description
-                      - overall_instructions
-                      - notes_instructions
-                      - sort_key
-                      - display_category
-                      - display_reasons
-                  value_lists:
-                    type: array
-                    description: Present only with header `X-API-Value-Lists = include`
-                    readOnly: true
-                    items:
-                      type: object
-                    maxItems: 0
-                required:
-                - data
-        4XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-        5XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-      security:
-      - access_token:
-        - student_logistics.categories:list
   /finance/ap_disbursements/{disbursement_id}/ap_disbursement_items:
     post:
       tags:
@@ -86636,6 +86292,1888 @@ paths:
       security:
       - access_token:
         - ancestral_affiliations:update
+  /cover/events:
+    get:
+      tags:
+      - 'Cover: Events'
+      summary: 'List Cover: Events'
+      description: "A cover event is one class meeting that a cover request needs covered. Events are created when a request is approved, so there's no create or delete.\r\n\r\nThe list returns events on or after the first day of the current week (\"calendar_date\"). Use on_or_after_calendar_date to see older ones. \"last_modified_date\" is UTC.\r\n\r\n\"start_time\" and \"end_time\" are when the cover teacher is needed: the earliest start and latest end of the event's class meetings, limited to the request's times and any override. They're null when the event covers no meetings. \"calendar_date\" is null on a few old events.\r\n\r\nApproving a request sets \"override_start_time\" and \"override_end_time\" on an event when the request covers only part of the class meeting.\r\n\r\nWhat happens when you write:\r\n- To publish an event, set \"published\" to true with \"covering_person_id\" set, or with \"cover_not_required\" true. Publishing with a cover teacher gives them access to the class\
+        \ for that day and sends the school's cover emails, if they have them turned on.\r\n- Once an event is published, only \"override_start_time\" and \"override_end_time\" can change, and changing them sends the cover emails if turned on. Set \"published\" to false to change anything else.\r\n- \"notes_for_cover\" and \"notes_from_cover\" are read-only.\r\n\r\nThese are rejected with a 400 and a message:\r\n- Publishing with nobody assigned while \"cover_not_required\" is false.\r\n- Changing anything but the override times on a published event.\n\nDefault criteria:\n\n- `on_or_after_calendar_date` greater than or equal to `{Current_Week_Begin_Date}`\n- `Cover Event ID` not equal to 0"
+      operationId: list_cover_events
+      parameters:
+      - name: cover_request_id
+        in: query
+        description: Cover Request ID
+        schema:
+          type: integer
+      - name: requesting_person_id
+        in: query
+        description: Requesting Person ID
+        schema:
+          type: integer
+      - name: internal_class_id
+        in: query
+        description: Internal Class ID
+        schema:
+          type: integer
+      - name: covering_person_id
+        in: query
+        description: Covering Person ID
+        schema:
+          type: integer
+      - name: cover_not_required
+        in: query
+        description: 'Cover Not Required
+
+
+          Must be enabled in order to publish a Cover Event with no Covering Person selected.'
+        schema:
+          type: boolean
+      - name: published
+        in: query
+        description: Published
+        schema:
+          type: boolean
+      - name: on_or_before_calendar_date
+        in: query
+        description: Cover Date
+        schema:
+          type: string
+          format: date-time
+      - name: on_or_after_calendar_date
+        in: query
+        description: Cover Date
+        schema:
+          type: string
+          format: date-time
+      - name: on_or_before_last_modified_date
+        in: query
+        description: Last Modified Date
+        schema:
+          type: string
+          format: date-time
+      - name: on_or_after_last_modified_date
+        in: query
+        description: Last Modified Date
+        schema:
+          type: string
+          format: date-time
+      responses:
+        '200':
+          description: OK
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        cover_request_id:
+                          type: integer
+                          description: Cover Request ID
+                          readOnly: true
+                        requesting_person_id:
+                          type: integer
+                          description: Requesting Person ID
+                          readOnly: true
+                        requesting_person_name:
+                          type: string
+                          description: Full Name (Null for None)
+                          readOnly: true
+                        internal_class_id:
+                          type: integer
+                          description: Internal Class ID
+                          readOnly: true
+                        class:
+                          type: object
+                          properties:
+                            description:
+                              type: string
+                              description: Description
+                              readOnly: true
+                              maxLength: 80
+                          required:
+                          - id
+                          - description
+                          readOnly: true
+                        calendar_date:
+                          type: string
+                          format: date-time
+                          description: Cover Date
+                          readOnly: true
+                        start_time:
+                          type: string
+                          format: time-local
+                          description: Covered Start Time
+                          readOnly: true
+                        end_time:
+                          type: string
+                          format: time-local
+                          description: Covered End Time
+                          readOnly: true
+                        override_start_time:
+                          type: string
+                          format: time-local
+                          description: Override Start Time
+                        override_end_time:
+                          type: string
+                          format: time-local
+                          description: Override End Time
+                        covering_person_id:
+                          type: integer
+                          description: Covering Person ID
+                        covering_person_name:
+                          type: string
+                          description: Full Name (Null for None)
+                          readOnly: true
+                        cover_not_required:
+                          type: boolean
+                          description: 'Cover Not Required
+
+
+                            Must be enabled in order to publish a Cover Event with no Covering Person selected.'
+                        published:
+                          type: boolean
+                          description: Published
+                        has_lesson_plan:
+                          type: boolean
+                          description: Has Lesson Plan
+                          readOnly: true
+                        notes_for_cover:
+                          type: string
+                          description: Notes by Teacher
+                          readOnly: true
+                        notes_from_cover:
+                          type: string
+                          description: Notes by Cover
+                          readOnly: true
+                        last_modified_date:
+                          type: string
+                          format: date-time
+                          description: Last Modified Date
+                          readOnly: true
+                      required:
+                      - id
+                      - cover_request_id
+                      - requesting_person_id
+                      - requesting_person_name
+                      - internal_class_id
+                      - class
+                      - calendar_date
+                      - start_time
+                      - end_time
+                      - override_start_time
+                      - override_end_time
+                      - covering_person_id
+                      - covering_person_name
+                      - cover_not_required
+                      - published
+                      - has_lesson_plan
+                      - notes_for_cover
+                      - notes_from_cover
+                      - last_modified_date
+                  value_lists:
+                    type: array
+                    description: Present only with header `X-API-Value-Lists = include`
+                    readOnly: true
+                    items:
+                      type: object
+                    maxItems: 0
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - cover.events:list
+  /cover/events/{id}:
+    get:
+      tags:
+      - 'Cover: Events'
+      summary: 'Read Cover: Events'
+      description: "A cover event is one class meeting that a cover request needs covered. Events are created when a request is approved, so there's no create or delete.\r\n\r\nThe list returns events on or after the first day of the current week (\"calendar_date\"). Use on_or_after_calendar_date to see older ones. \"last_modified_date\" is UTC.\r\n\r\n\"start_time\" and \"end_time\" are when the cover teacher is needed: the earliest start and latest end of the event's class meetings, limited to the request's times and any override. They're null when the event covers no meetings. \"calendar_date\" is null on a few old events.\r\n\r\nApproving a request sets \"override_start_time\" and \"override_end_time\" on an event when the request covers only part of the class meeting.\r\n\r\nWhat happens when you write:\r\n- To publish an event, set \"published\" to true with \"covering_person_id\" set, or with \"cover_not_required\" true. Publishing with a cover teacher gives them access to the class\
+        \ for that day and sends the school's cover emails, if they have them turned on.\r\n- Once an event is published, only \"override_start_time\" and \"override_end_time\" can change, and changing them sends the cover emails if turned on. Set \"published\" to false to change anything else.\r\n- \"notes_for_cover\" and \"notes_from_cover\" are read-only.\r\n\r\nThese are rejected with a 400 and a message:\r\n- Publishing with nobody assigned while \"cover_not_required\" is false.\r\n- Changing anything but the override times on a published event.\n\nDefault criteria:\n\n- `on_or_after_calendar_date` greater than or equal to `{Current_Week_Begin_Date}`\n- `Cover Event ID` not equal to 0"
+      operationId: read_cover_events
+      parameters:
+      - name: id
+        in: path
+        description: Cover Event ID
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      cover_request_id:
+                        type: integer
+                        description: Cover Request ID
+                        readOnly: true
+                      requesting_person_id:
+                        type: integer
+                        description: Requesting Person ID
+                        readOnly: true
+                      requesting_person_name:
+                        type: string
+                        description: Full Name (Null for None)
+                        readOnly: true
+                      internal_class_id:
+                        type: integer
+                        description: Internal Class ID
+                        readOnly: true
+                      class:
+                        type: object
+                        properties:
+                          description:
+                            type: string
+                            description: Description
+                            readOnly: true
+                            maxLength: 80
+                        required:
+                        - id
+                        - description
+                        readOnly: true
+                      calendar_date:
+                        type: string
+                        format: date-time
+                        description: Cover Date
+                        readOnly: true
+                      start_time:
+                        type: string
+                        format: time-local
+                        description: Covered Start Time
+                        readOnly: true
+                      end_time:
+                        type: string
+                        format: time-local
+                        description: Covered End Time
+                        readOnly: true
+                      override_start_time:
+                        type: string
+                        format: time-local
+                        description: Override Start Time
+                      override_end_time:
+                        type: string
+                        format: time-local
+                        description: Override End Time
+                      covering_person_id:
+                        type: integer
+                        description: Covering Person ID
+                      covering_person_name:
+                        type: string
+                        description: Full Name (Null for None)
+                        readOnly: true
+                      cover_not_required:
+                        type: boolean
+                        description: 'Cover Not Required
+
+
+                          Must be enabled in order to publish a Cover Event with no Covering Person selected.'
+                      published:
+                        type: boolean
+                        description: Published
+                      has_lesson_plan:
+                        type: boolean
+                        description: Has Lesson Plan
+                        readOnly: true
+                      notes_for_cover:
+                        type: string
+                        description: Notes by Teacher
+                        readOnly: true
+                      notes_from_cover:
+                        type: string
+                        description: Notes by Cover
+                        readOnly: true
+                      last_modified_date:
+                        type: string
+                        format: date-time
+                        description: Last Modified Date
+                        readOnly: true
+                    required:
+                    - id
+                    - cover_request_id
+                    - requesting_person_id
+                    - requesting_person_name
+                    - internal_class_id
+                    - class
+                    - calendar_date
+                    - start_time
+                    - end_time
+                    - override_start_time
+                    - override_end_time
+                    - covering_person_id
+                    - covering_person_name
+                    - cover_not_required
+                    - published
+                    - has_lesson_plan
+                    - notes_for_cover
+                    - notes_from_cover
+                    - last_modified_date
+                  value_lists:
+                    type: array
+                    description: Present only with header `X-API-Value-Lists = include`
+                    readOnly: true
+                    items:
+                      type: object
+                    maxItems: 0
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - cover.events:read
+    patch:
+      tags:
+      - 'Cover: Events'
+      summary: 'Update Cover: Events'
+      description: "A cover event is one class meeting that a cover request needs covered. Events are created when a request is approved, so there's no create or delete.\r\n\r\nThe list returns events on or after the first day of the current week (\"calendar_date\"). Use on_or_after_calendar_date to see older ones. \"last_modified_date\" is UTC.\r\n\r\n\"start_time\" and \"end_time\" are when the cover teacher is needed: the earliest start and latest end of the event's class meetings, limited to the request's times and any override. They're null when the event covers no meetings. \"calendar_date\" is null on a few old events.\r\n\r\nApproving a request sets \"override_start_time\" and \"override_end_time\" on an event when the request covers only part of the class meeting.\r\n\r\nWhat happens when you write:\r\n- To publish an event, set \"published\" to true with \"covering_person_id\" set, or with \"cover_not_required\" true. Publishing with a cover teacher gives them access to the class\
+        \ for that day and sends the school's cover emails, if they have them turned on.\r\n- Once an event is published, only \"override_start_time\" and \"override_end_time\" can change, and changing them sends the cover emails if turned on. Set \"published\" to false to change anything else.\r\n- \"notes_for_cover\" and \"notes_from_cover\" are read-only.\r\n\r\nThese are rejected with a 400 and a message:\r\n- Publishing with nobody assigned while \"cover_not_required\" is false.\r\n- Changing anything but the override times on a published event.\n\nDefault criteria:\n\n- `on_or_after_calendar_date` greater than or equal to `{Current_Week_Begin_Date}`\n- `Cover Event ID` not equal to 0"
+      operationId: update_cover_events
+      parameters:
+      - name: id
+        in: path
+        description: Cover Event ID
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    cover_request_id:
+                      type: integer
+                      description: Cover Request ID
+                      readOnly: true
+                    requesting_person_id:
+                      type: integer
+                      description: Requesting Person ID
+                      readOnly: true
+                    requesting_person_name:
+                      type: string
+                      description: Full Name (Null for None)
+                      readOnly: true
+                    internal_class_id:
+                      type: integer
+                      description: Internal Class ID
+                      readOnly: true
+                    class:
+                      type: object
+                      properties:
+                        description:
+                          type: string
+                          description: Description
+                          readOnly: true
+                          maxLength: 80
+                      required:
+                      - id
+                      - description
+                      readOnly: true
+                    calendar_date:
+                      type: string
+                      format: date-time
+                      description: Cover Date
+                      readOnly: true
+                    start_time:
+                      type: string
+                      format: time-local
+                      description: Covered Start Time
+                      readOnly: true
+                    end_time:
+                      type: string
+                      format: time-local
+                      description: Covered End Time
+                      readOnly: true
+                    override_start_time:
+                      type: string
+                      format: time-local
+                      description: Override Start Time
+                    override_end_time:
+                      type: string
+                      format: time-local
+                      description: Override End Time
+                    covering_person_id:
+                      type: integer
+                      description: Covering Person ID
+                    covering_person_name:
+                      type: string
+                      description: Full Name (Null for None)
+                      readOnly: true
+                    cover_not_required:
+                      type: boolean
+                      description: 'Cover Not Required
+
+
+                        Must be enabled in order to publish a Cover Event with no Covering Person selected.'
+                    published:
+                      type: boolean
+                      description: Published
+                    has_lesson_plan:
+                      type: boolean
+                      description: Has Lesson Plan
+                      readOnly: true
+                    notes_for_cover:
+                      type: string
+                      description: Notes by Teacher
+                      readOnly: true
+                    notes_from_cover:
+                      type: string
+                      description: Notes by Cover
+                      readOnly: true
+                    last_modified_date:
+                      type: string
+                      format: date-time
+                      description: Last Modified Date
+                      readOnly: true
+              required:
+              - data
+      responses:
+        '204':
+          description: No Content
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - cover.events:update
+  /cover/requests/{request_id}/affected_classes:
+    get:
+      tags:
+      - 'Cover: Request Affected Classes'
+      summary: 'List Cover: Request Affected Classes'
+      description: "The class meetings a cover request affects. Approving the request creates one cover event (cover/events) for each.\r\n\r\nMeetings where the requesting teacher is already the cover teacher are left out. \"partial_coverage\" is true when the request covers only part of the meeting. \"block\" and \"class.subject\" are value list IDs; send the header X-API-Value-Lists: include to get the options.\n\nDefault criteria:\n\n- `Is Cover?` equal to `false`"
+      operationId: list_cover_request_affected_classes
+      parameters:
+      - name: request_id
+        in: path
+        description: Cover Request
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        internal_class_id:
+                          type: integer
+                          description: Internal Class ID
+                          readOnly: true
+                        class:
+                          type: object
+                          properties:
+                            description:
+                              type: string
+                              description: Class Description
+                              maxLength: 80
+                            subject:
+                              type: integer
+                              description: Subject
+                          required:
+                          - id
+                          - description
+                          - subject
+                        calendar_date:
+                          type: string
+                          format: date
+                          description: Calendar Date
+                        start_time:
+                          type: string
+                          format: time-local
+                          description: Start Time
+                        end_time:
+                          type: string
+                          format: time-local
+                          description: End Time
+                        block:
+                          type: integer
+                          description: Block
+                        room:
+                          type: string
+                          description: Room
+                        partial_coverage:
+                          type: boolean
+                          description: Partial Coverage (Yes/No)
+                          readOnly: true
+                      required:
+                      - internal_class_id
+                      - class
+                      - calendar_date
+                      - start_time
+                      - end_time
+                      - block
+                      - room
+                      - partial_coverage
+                  value_lists:
+                    type: array
+                    description: Present only with header `X-API-Value-Lists = include`
+                    readOnly: true
+                    items:
+                      type: object
+                      properties:
+                        fields:
+                          type: array
+                          description: An array of field names from `data` that this value list goes with
+                          items:
+                            type: string
+                            enum:
+                            - class.subject
+                            - block
+                        items:
+                          type: array
+                          description: An array of value list items whose `id` field matches the value in the response data
+                          items:
+                            type: object
+                            properties:
+                              description:
+                                type: string
+                              category:
+                                type: integer
+                              sort_key:
+                                type: integer
+                              obsolete:
+                                type: boolean
+                            required:
+                            - id
+                            - description
+                            - sort_key
+                        categories:
+                          type: array
+                          description: An array of "category" objects, which allow you to partition the value list items according to their category field
+                          items:
+                            type: object
+                            properties:
+                              description:
+                                type: string
+                              sort_key:
+                                type: integer
+                            required:
+                            - id
+                            - description
+                            - sort_key
+                      required:
+                      - fields
+                      - items
+                      - categories
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - cover.requests.affected_classes:list
+  /cover/requests:
+    post:
+      tags:
+      - 'Cover: Requests'
+      summary: 'Create Cover: Requests'
+      description: "A cover request is a teacher's absence that needs their classes covered. Approving one creates its cover events (cover/events).\r\n\r\n\"requesting_person_id\", \"start_date\", \"start_time\", \"end_date\" and \"end_time\" are required to create a request. \"approval_status\" and \"request_reason\" are value list IDs; send the header X-API-Value-Lists: include to get the options.\r\n\r\nThe list returns requests ending on or after the first day of the current month. Use on_or_after_end_date to see older ones. \"approval_date\" and \"last_modified_date\" are UTC.\r\n\r\nWhat happens when you write:\r\n- Creating a request sends the school's \"request submitted\" email, if they have it turned on. A request whose reason doesn't need approval is approved straight away.\r\n- If the school links cover requests to time off, creating one also creates a time off request, and deleting it deletes that time off request.\r\n- Setting \"approval_status\" to Approved creates one cover\
+        \ event for each class meeting in cover/requests/{id}/affected_classes, and sends the approval email if turned on. A request approved through the API has no approver: \"approval_person_id\" is 0 and \"approval_person_name\" is null.\r\n- Setting it back to Pending or Denied, or deleting the request, deletes its unpublished cover events.\r\n\r\nThese are rejected with a 400 and a message:\r\n- A request that overlaps another one for the same teacher.\r\n- Changing the dates or times of an approved request. Set it back to Pending first.\r\n- Changing \"requesting_person_id\".\r\n- Setting a request back to Pending or Denied, or deleting it, while one of its cover events is published.\n\nDefault criteria:\n\n- `on_or_after_end_date` greater than or equal to `{Current_Month_Begin_Date}`\n- `Cover Request ID` not equal to 0"
+      operationId: create_cover_requests
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    requesting_person_id:
+                      type: integer
+                      description: Requesting Person ID
+                    requesting_person_name:
+                      type: string
+                      description: Full Name (Null for None)
+                      readOnly: true
+                    start_date:
+                      type: string
+                      format: date
+                      description: Start Date
+                    start_time:
+                      type: string
+                      format: time-local
+                      description: Start Time
+                    end_date:
+                      type: string
+                      format: date
+                      description: End Date
+                    end_time:
+                      type: string
+                      format: time-local
+                      description: End Time
+                    approval_status:
+                      type: integer
+                      description: Approval Status
+                    approval_person_id:
+                      type: integer
+                      description: Approval Person ID
+                      readOnly: true
+                    approval_person_name:
+                      type: string
+                      description: Full Name (Null for None)
+                      readOnly: true
+                    approval_date:
+                      type: string
+                      format: date-time
+                      description: Approval Date (UTC)
+                      readOnly: true
+                    request_reason:
+                      type: integer
+                      description: Request Reason
+                    notes:
+                      type: string
+                      description: Notes
+                    cover_event_count:
+                      type: integer
+                      description: Number of Cover Events
+                      readOnly: true
+                    unassigned_cover_event_count:
+                      type: integer
+                      description: '# of Unassigned Cover Events'
+                      readOnly: true
+                    last_modified_date:
+                      type: string
+                      format: date-time
+                      description: Last Modified Date
+                      readOnly: true
+                  required:
+                  - requesting_person_id
+              required:
+              - data
+      responses:
+        '201':
+          description: Created
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties: {}
+                    required:
+                    - id
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - cover.requests:create
+    get:
+      tags:
+      - 'Cover: Requests'
+      summary: 'List Cover: Requests'
+      description: "A cover request is a teacher's absence that needs their classes covered. Approving one creates its cover events (cover/events).\r\n\r\n\"requesting_person_id\", \"start_date\", \"start_time\", \"end_date\" and \"end_time\" are required to create a request. \"approval_status\" and \"request_reason\" are value list IDs; send the header X-API-Value-Lists: include to get the options.\r\n\r\nThe list returns requests ending on or after the first day of the current month. Use on_or_after_end_date to see older ones. \"approval_date\" and \"last_modified_date\" are UTC.\r\n\r\nWhat happens when you write:\r\n- Creating a request sends the school's \"request submitted\" email, if they have it turned on. A request whose reason doesn't need approval is approved straight away.\r\n- If the school links cover requests to time off, creating one also creates a time off request, and deleting it deletes that time off request.\r\n- Setting \"approval_status\" to Approved creates one cover\
+        \ event for each class meeting in cover/requests/{id}/affected_classes, and sends the approval email if turned on. A request approved through the API has no approver: \"approval_person_id\" is 0 and \"approval_person_name\" is null.\r\n- Setting it back to Pending or Denied, or deleting the request, deletes its unpublished cover events.\r\n\r\nThese are rejected with a 400 and a message:\r\n- A request that overlaps another one for the same teacher.\r\n- Changing the dates or times of an approved request. Set it back to Pending first.\r\n- Changing \"requesting_person_id\".\r\n- Setting a request back to Pending or Denied, or deleting it, while one of its cover events is published.\n\nDefault criteria:\n\n- `on_or_after_end_date` greater than or equal to `{Current_Month_Begin_Date}`\n- `Cover Request ID` not equal to 0"
+      operationId: list_cover_requests
+      parameters:
+      - name: requesting_person_id
+        in: query
+        description: Requesting Person ID
+        schema:
+          type: integer
+      - name: approval_status
+        in: query
+        description: Approval Status
+        schema:
+          type: integer
+      - name: request_reason
+        in: query
+        description: Request Reason
+        schema:
+          type: integer
+      - name: on_or_before_start_date
+        in: query
+        description: Start Date
+        schema:
+          type: string
+          format: date
+      - name: on_or_after_start_date
+        in: query
+        description: Start Date
+        schema:
+          type: string
+          format: date
+      - name: on_or_before_end_date
+        in: query
+        description: End Date
+        schema:
+          type: string
+          format: date
+      - name: on_or_after_end_date
+        in: query
+        description: End Date
+        schema:
+          type: string
+          format: date
+      - name: on_or_before_last_modified_date
+        in: query
+        description: Last Modified Date
+        schema:
+          type: string
+          format: date-time
+      - name: on_or_after_last_modified_date
+        in: query
+        description: Last Modified Date
+        schema:
+          type: string
+          format: date-time
+      responses:
+        '200':
+          description: OK
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        requesting_person_id:
+                          type: integer
+                          description: Requesting Person ID
+                        requesting_person_name:
+                          type: string
+                          description: Full Name (Null for None)
+                          readOnly: true
+                        start_date:
+                          type: string
+                          format: date
+                          description: Start Date
+                        start_time:
+                          type: string
+                          format: time-local
+                          description: Start Time
+                        end_date:
+                          type: string
+                          format: date
+                          description: End Date
+                        end_time:
+                          type: string
+                          format: time-local
+                          description: End Time
+                        approval_status:
+                          type: integer
+                          description: Approval Status
+                        approval_person_id:
+                          type: integer
+                          description: Approval Person ID
+                          readOnly: true
+                        approval_person_name:
+                          type: string
+                          description: Full Name (Null for None)
+                          readOnly: true
+                        approval_date:
+                          type: string
+                          format: date-time
+                          description: Approval Date (UTC)
+                          readOnly: true
+                        request_reason:
+                          type: integer
+                          description: Request Reason
+                        notes:
+                          type: string
+                          description: Notes
+                        cover_event_count:
+                          type: integer
+                          description: Number of Cover Events
+                          readOnly: true
+                        unassigned_cover_event_count:
+                          type: integer
+                          description: '# of Unassigned Cover Events'
+                          readOnly: true
+                        last_modified_date:
+                          type: string
+                          format: date-time
+                          description: Last Modified Date
+                          readOnly: true
+                      required:
+                      - id
+                      - requesting_person_id
+                      - requesting_person_name
+                      - start_date
+                      - start_time
+                      - end_date
+                      - end_time
+                      - approval_status
+                      - approval_person_id
+                      - approval_person_name
+                      - approval_date
+                      - request_reason
+                      - notes
+                      - cover_event_count
+                      - unassigned_cover_event_count
+                      - last_modified_date
+                  value_lists:
+                    type: array
+                    description: Present only with header `X-API-Value-Lists = include`
+                    readOnly: true
+                    items:
+                      type: object
+                      properties:
+                        fields:
+                          type: array
+                          description: An array of field names from `data` that this value list goes with
+                          items:
+                            type: string
+                            enum:
+                            - approval_status
+                            - request_reason
+                        items:
+                          type: array
+                          description: An array of value list items whose `id` field matches the value in the response data
+                          items:
+                            type: object
+                            properties:
+                              description:
+                                type: string
+                              category:
+                                type: integer
+                              sort_key:
+                                type: integer
+                              obsolete:
+                                type: boolean
+                            required:
+                            - id
+                            - description
+                            - sort_key
+                        categories:
+                          type: array
+                          description: An array of "category" objects, which allow you to partition the value list items according to their category field
+                          items:
+                            type: object
+                            properties:
+                              description:
+                                type: string
+                              sort_key:
+                                type: integer
+                            required:
+                            - id
+                            - description
+                            - sort_key
+                      required:
+                      - fields
+                      - items
+                      - categories
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - cover.requests:list
+  /cover/requests/{id}:
+    delete:
+      tags:
+      - 'Cover: Requests'
+      summary: 'Delete Cover: Requests'
+      description: "A cover request is a teacher's absence that needs their classes covered. Approving one creates its cover events (cover/events).\r\n\r\n\"requesting_person_id\", \"start_date\", \"start_time\", \"end_date\" and \"end_time\" are required to create a request. \"approval_status\" and \"request_reason\" are value list IDs; send the header X-API-Value-Lists: include to get the options.\r\n\r\nThe list returns requests ending on or after the first day of the current month. Use on_or_after_end_date to see older ones. \"approval_date\" and \"last_modified_date\" are UTC.\r\n\r\nWhat happens when you write:\r\n- Creating a request sends the school's \"request submitted\" email, if they have it turned on. A request whose reason doesn't need approval is approved straight away.\r\n- If the school links cover requests to time off, creating one also creates a time off request, and deleting it deletes that time off request.\r\n- Setting \"approval_status\" to Approved creates one cover\
+        \ event for each class meeting in cover/requests/{id}/affected_classes, and sends the approval email if turned on. A request approved through the API has no approver: \"approval_person_id\" is 0 and \"approval_person_name\" is null.\r\n- Setting it back to Pending or Denied, or deleting the request, deletes its unpublished cover events.\r\n\r\nThese are rejected with a 400 and a message:\r\n- A request that overlaps another one for the same teacher.\r\n- Changing the dates or times of an approved request. Set it back to Pending first.\r\n- Changing \"requesting_person_id\".\r\n- Setting a request back to Pending or Denied, or deleting it, while one of its cover events is published.\n\nDefault criteria:\n\n- `on_or_after_end_date` greater than or equal to `{Current_Month_Begin_Date}`\n- `Cover Request ID` not equal to 0"
+      operationId: delete_cover_requests
+      parameters:
+      - name: id
+        in: path
+        description: Cover Request ID
+        required: true
+        schema:
+          type: integer
+      responses:
+        '204':
+          description: No Content
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - cover.requests:delete
+    get:
+      tags:
+      - 'Cover: Requests'
+      summary: 'Read Cover: Requests'
+      description: "A cover request is a teacher's absence that needs their classes covered. Approving one creates its cover events (cover/events).\r\n\r\n\"requesting_person_id\", \"start_date\", \"start_time\", \"end_date\" and \"end_time\" are required to create a request. \"approval_status\" and \"request_reason\" are value list IDs; send the header X-API-Value-Lists: include to get the options.\r\n\r\nThe list returns requests ending on or after the first day of the current month. Use on_or_after_end_date to see older ones. \"approval_date\" and \"last_modified_date\" are UTC.\r\n\r\nWhat happens when you write:\r\n- Creating a request sends the school's \"request submitted\" email, if they have it turned on. A request whose reason doesn't need approval is approved straight away.\r\n- If the school links cover requests to time off, creating one also creates a time off request, and deleting it deletes that time off request.\r\n- Setting \"approval_status\" to Approved creates one cover\
+        \ event for each class meeting in cover/requests/{id}/affected_classes, and sends the approval email if turned on. A request approved through the API has no approver: \"approval_person_id\" is 0 and \"approval_person_name\" is null.\r\n- Setting it back to Pending or Denied, or deleting the request, deletes its unpublished cover events.\r\n\r\nThese are rejected with a 400 and a message:\r\n- A request that overlaps another one for the same teacher.\r\n- Changing the dates or times of an approved request. Set it back to Pending first.\r\n- Changing \"requesting_person_id\".\r\n- Setting a request back to Pending or Denied, or deleting it, while one of its cover events is published.\n\nDefault criteria:\n\n- `on_or_after_end_date` greater than or equal to `{Current_Month_Begin_Date}`\n- `Cover Request ID` not equal to 0"
+      operationId: read_cover_requests
+      parameters:
+      - name: id
+        in: path
+        description: Cover Request ID
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      requesting_person_id:
+                        type: integer
+                        description: Requesting Person ID
+                      requesting_person_name:
+                        type: string
+                        description: Full Name (Null for None)
+                        readOnly: true
+                      start_date:
+                        type: string
+                        format: date
+                        description: Start Date
+                      start_time:
+                        type: string
+                        format: time-local
+                        description: Start Time
+                      end_date:
+                        type: string
+                        format: date
+                        description: End Date
+                      end_time:
+                        type: string
+                        format: time-local
+                        description: End Time
+                      approval_status:
+                        type: integer
+                        description: Approval Status
+                      approval_person_id:
+                        type: integer
+                        description: Approval Person ID
+                        readOnly: true
+                      approval_person_name:
+                        type: string
+                        description: Full Name (Null for None)
+                        readOnly: true
+                      approval_date:
+                        type: string
+                        format: date-time
+                        description: Approval Date (UTC)
+                        readOnly: true
+                      request_reason:
+                        type: integer
+                        description: Request Reason
+                      notes:
+                        type: string
+                        description: Notes
+                      cover_event_count:
+                        type: integer
+                        description: Number of Cover Events
+                        readOnly: true
+                      unassigned_cover_event_count:
+                        type: integer
+                        description: '# of Unassigned Cover Events'
+                        readOnly: true
+                      last_modified_date:
+                        type: string
+                        format: date-time
+                        description: Last Modified Date
+                        readOnly: true
+                    required:
+                    - id
+                    - requesting_person_id
+                    - requesting_person_name
+                    - start_date
+                    - start_time
+                    - end_date
+                    - end_time
+                    - approval_status
+                    - approval_person_id
+                    - approval_person_name
+                    - approval_date
+                    - request_reason
+                    - notes
+                    - cover_event_count
+                    - unassigned_cover_event_count
+                    - last_modified_date
+                  value_lists:
+                    type: array
+                    description: Present only with header `X-API-Value-Lists = include`
+                    readOnly: true
+                    items:
+                      type: object
+                      properties:
+                        fields:
+                          type: array
+                          description: An array of field names from `data` that this value list goes with
+                          items:
+                            type: string
+                            enum:
+                            - approval_status
+                            - request_reason
+                        items:
+                          type: array
+                          description: An array of value list items whose `id` field matches the value in the response data
+                          items:
+                            type: object
+                            properties:
+                              description:
+                                type: string
+                              category:
+                                type: integer
+                              sort_key:
+                                type: integer
+                              obsolete:
+                                type: boolean
+                            required:
+                            - id
+                            - description
+                            - sort_key
+                        categories:
+                          type: array
+                          description: An array of "category" objects, which allow you to partition the value list items according to their category field
+                          items:
+                            type: object
+                            properties:
+                              description:
+                                type: string
+                              sort_key:
+                                type: integer
+                            required:
+                            - id
+                            - description
+                            - sort_key
+                      required:
+                      - fields
+                      - items
+                      - categories
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - cover.requests:read
+    patch:
+      tags:
+      - 'Cover: Requests'
+      summary: 'Update Cover: Requests'
+      description: "A cover request is a teacher's absence that needs their classes covered. Approving one creates its cover events (cover/events).\r\n\r\n\"requesting_person_id\", \"start_date\", \"start_time\", \"end_date\" and \"end_time\" are required to create a request. \"approval_status\" and \"request_reason\" are value list IDs; send the header X-API-Value-Lists: include to get the options.\r\n\r\nThe list returns requests ending on or after the first day of the current month. Use on_or_after_end_date to see older ones. \"approval_date\" and \"last_modified_date\" are UTC.\r\n\r\nWhat happens when you write:\r\n- Creating a request sends the school's \"request submitted\" email, if they have it turned on. A request whose reason doesn't need approval is approved straight away.\r\n- If the school links cover requests to time off, creating one also creates a time off request, and deleting it deletes that time off request.\r\n- Setting \"approval_status\" to Approved creates one cover\
+        \ event for each class meeting in cover/requests/{id}/affected_classes, and sends the approval email if turned on. A request approved through the API has no approver: \"approval_person_id\" is 0 and \"approval_person_name\" is null.\r\n- Setting it back to Pending or Denied, or deleting the request, deletes its unpublished cover events.\r\n\r\nThese are rejected with a 400 and a message:\r\n- A request that overlaps another one for the same teacher.\r\n- Changing the dates or times of an approved request. Set it back to Pending first.\r\n- Changing \"requesting_person_id\".\r\n- Setting a request back to Pending or Denied, or deleting it, while one of its cover events is published.\n\nDefault criteria:\n\n- `on_or_after_end_date` greater than or equal to `{Current_Month_Begin_Date}`\n- `Cover Request ID` not equal to 0"
+      operationId: update_cover_requests
+      parameters:
+      - name: id
+        in: path
+        description: Cover Request ID
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    requesting_person_id:
+                      type: integer
+                      description: Requesting Person ID
+                    requesting_person_name:
+                      type: string
+                      description: Full Name (Null for None)
+                      readOnly: true
+                    start_date:
+                      type: string
+                      format: date
+                      description: Start Date
+                    start_time:
+                      type: string
+                      format: time-local
+                      description: Start Time
+                    end_date:
+                      type: string
+                      format: date
+                      description: End Date
+                    end_time:
+                      type: string
+                      format: time-local
+                      description: End Time
+                    approval_status:
+                      type: integer
+                      description: Approval Status
+                    approval_person_id:
+                      type: integer
+                      description: Approval Person ID
+                      readOnly: true
+                    approval_person_name:
+                      type: string
+                      description: Full Name (Null for None)
+                      readOnly: true
+                    approval_date:
+                      type: string
+                      format: date-time
+                      description: Approval Date (UTC)
+                      readOnly: true
+                    request_reason:
+                      type: integer
+                      description: Request Reason
+                    notes:
+                      type: string
+                      description: Notes
+                    cover_event_count:
+                      type: integer
+                      description: Number of Cover Events
+                      readOnly: true
+                    unassigned_cover_event_count:
+                      type: integer
+                      description: '# of Unassigned Cover Events'
+                      readOnly: true
+                    last_modified_date:
+                      type: string
+                      format: date-time
+                      description: Last Modified Date
+                      readOnly: true
+              required:
+              - data
+      responses:
+        '204':
+          description: No Content
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - cover.requests:update
+  /person_reference_number:
+    post:
+      tags:
+      - Person Reference Number
+      summary: Create Person Reference Number
+      description: 'Default criteria:
+
+
+        - `REFERENCE TYPE: System Type` is not in (1, 2)'
+      operationId: create_person_reference_number
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    person_id:
+                      type: integer
+                      description: Person ID
+                    type:
+                      type: integer
+                      description: Reference Type
+                    value:
+                      type: string
+                      description: Reference Value
+                      maxLength: 200
+                    notes:
+                      type: string
+                      description: Notes
+                      maxLength: 200
+                    status:
+                      type: integer
+                      description: Status
+                  required:
+                  - person_id
+                  - type
+              required:
+              - data
+      responses:
+        '201':
+          description: Created
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties: {}
+                    required:
+                    - id
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - person_reference_number:create
+    get:
+      tags:
+      - Person Reference Number
+      summary: List Person Reference Number
+      description: 'Default criteria:
+
+
+        - `REFERENCE TYPE: System Type` is not in (1, 2)'
+      operationId: list_person_reference_number
+      parameters:
+      - name: person_id
+        in: query
+        description: Person ID
+        schema:
+          type: integer
+      - name: type
+        in: query
+        description: Reference Type
+        schema:
+          type: integer
+      - name: status
+        in: query
+        description: Status
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        person_id:
+                          type: integer
+                          description: Person ID
+                        type:
+                          type: integer
+                          description: Reference Type
+                        value:
+                          type: string
+                          description: Reference Value
+                          maxLength: 200
+                        notes:
+                          type: string
+                          description: Notes
+                          maxLength: 200
+                        status:
+                          type: integer
+                          description: Status
+                      required:
+                      - id
+                      - person_id
+                      - type
+                      - value
+                      - notes
+                      - status
+                  value_lists:
+                    type: array
+                    description: Present only with header `X-API-Value-Lists = include`
+                    readOnly: true
+                    items:
+                      type: object
+                      properties:
+                        fields:
+                          type: array
+                          description: An array of field names from `data` that this value list goes with
+                          items:
+                            type: string
+                            enum:
+                            - type
+                            - status
+                        items:
+                          type: array
+                          description: An array of value list items whose `id` field matches the value in the response data
+                          items:
+                            type: object
+                            properties:
+                              description:
+                                type: string
+                              category:
+                                type: integer
+                              sort_key:
+                                type: integer
+                              obsolete:
+                                type: boolean
+                            required:
+                            - id
+                            - description
+                            - sort_key
+                        categories:
+                          type: array
+                          description: An array of "category" objects, which allow you to partition the value list items according to their category field
+                          items:
+                            type: object
+                            properties:
+                              description:
+                                type: string
+                              sort_key:
+                                type: integer
+                            required:
+                            - id
+                            - description
+                            - sort_key
+                      required:
+                      - fields
+                      - items
+                      - categories
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - person_reference_number:list
+  /student_logistics/categories:
+    get:
+      tags:
+      - 'Student Logistics Requests: Categories'
+      summary: 'List Student Logistics Requests: Categories'
+      operationId: list_student_logistics_requests_categories
+      parameters:
+      - name: display_category
+        in: query
+        description: Display
+        schema:
+          type: boolean
+      - name: display_reasons
+        in: query
+        description: Display Reasons?
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: OK
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        description:
+                          type: string
+                          description: Description
+                          maxLength: 100
+                        overall_instructions:
+                          type: string
+                          description: Overall Instructions
+                          maxLength: 1000
+                        notes_instructions:
+                          type: string
+                          description: Notes Instructions
+                          maxLength: 1000
+                        sort_key:
+                          type: integer
+                          description: Sort Key
+                        display_category:
+                          type: boolean
+                          description: Display
+                        display_reasons:
+                          type: boolean
+                          description: Display Reasons?
+                        notes_required:
+                          type: boolean
+                          description: Notes Required?
+                      required:
+                      - id
+                      - description
+                      - overall_instructions
+                      - notes_instructions
+                      - sort_key
+                      - display_category
+                      - display_reasons
+                      - notes_required
+                  value_lists:
+                    type: array
+                    description: Present only with header `X-API-Value-Lists = include`
+                    readOnly: true
+                    items:
+                      type: object
+                    maxItems: 0
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - student_logistics.categories:list
 components:
   securitySchemes:
     access_token:
@@ -86818,6 +88356,15 @@ components:
             courses:list: List Courses
             courses:read: Read Courses
             courses:update: Update Courses
+            cover.events:list: 'List Cover: Events'
+            cover.events:read: 'Read Cover: Events'
+            cover.events:update: 'Update Cover: Events'
+            cover.requests.affected_classes:list: 'List Cover: Request Affected Classes'
+            cover.requests:create: 'Create Cover: Requests'
+            cover.requests:delete: 'Delete Cover: Requests'
+            cover.requests:list: 'List Cover: Requests'
+            cover.requests:read: 'Read Cover: Requests'
+            cover.requests:update: 'Update Cover: Requests'
             development.constituents:list: 'List Development: Constituents'
             development.constituents:read: 'Read Development: Constituents'
             development.gifts:list: 'List Development: Gifts'
