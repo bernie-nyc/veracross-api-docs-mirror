@@ -42,6 +42,7 @@ tags:
 - name: 'Academics: Student Daily Schedules'
 - name: 'Academics: Subjects'
 - name: 'Academics: Teacher Daily Schedules'
+- name: Admission Candidate Files
 - name: 'Admission: Applicant Relationships'
 - name: 'Admission: Applicants'
 - name: 'Admission: Application Checklists'
@@ -88174,6 +88175,295 @@ paths:
       security:
       - access_token:
         - student_logistics.categories:list
+  /admissions/candidate_files:
+    get:
+      tags:
+      - Admission Candidate Files
+      summary: List Admission Candidate Files
+      description: "Files on admission candidates' records, in file classifications the school marks \"Include In Admission Review\". This is the set of files staff see in admission review, including files families upload through the Admission Portal checklist. Staff role restrictions on those classifications don't apply here: the school shares them by granting this endpoint's scopes.\n\n             Only original files on candidates are returned: people with an admission record. download_url is a link that expires after 1 hour, so download the file right after reading it, or read the file by id again for a new link. download_url is null until the file passes its virus scan.\n\n             year_applying_for is the year of the application the file belongs to. Use on_or_after_last_modified_date to fetch only new and changed files.\n\nDefault criteria:\n\n- `table_name` is in (Person_Admission_Checklist, Person_Admission, Application, Person)\n- `include_in_admission_review` equal to `true`\n\
+        - `file_fk` equal to 0\n- `id_not` not equal to 0\n- `is_candidate` is not `null`"
+      operationId: list_admission_candidate_files
+      parameters:
+      - name: person_id
+        in: query
+        description: Admission Candidate ID
+        schema:
+          type: integer
+      - name: year_applying_for
+        in: query
+        description: Admission Candidate Year Applying For
+        schema:
+          type: integer
+      - name: classification_id
+        in: query
+        description: Classification ID
+        schema:
+          type: integer
+      - name: on_or_after_last_modified_date
+        in: query
+        description: Last Modified Date
+        schema:
+          type: string
+          format: date-time
+      - name: on_or_before_last_modified_date
+        in: query
+        description: Last Modified Date
+        schema:
+          type: string
+          format: date-time
+      responses:
+        '200':
+          description: OK
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        person_id:
+                          type: integer
+                          description: Admission Candidate ID
+                          readOnly: true
+                        year_applying_for:
+                          type: integer
+                          description: Admission Candidate Year Applying For
+                          readOnly: true
+                        classification_id:
+                          type: integer
+                          description: Classification ID
+                        classification:
+                          type: string
+                          description: Classification
+                        description:
+                          type: string
+                          description: Description (Text)
+                          maxLength: 1000
+                        file_name:
+                          type: string
+                          description: Name
+                          maxLength: 1000
+                        mime_type:
+                          type: string
+                          description: MIME Type
+                          maxLength: 100
+                        size:
+                          type: integer
+                          description: Size
+                        date_published:
+                          type: string
+                          format: date
+                          description: Date Published
+                        last_modified_date:
+                          type: string
+                          format: date-time
+                          description: Last Modified Date
+                          readOnly: true
+                        download_url:
+                          type: string
+                          description: Admission Candidate File Download
+                          readOnly: true
+                      required:
+                      - id
+                      - person_id
+                      - year_applying_for
+                      - classification_id
+                      - classification
+                      - description
+                      - file_name
+                      - mime_type
+                      - size
+                      - date_published
+                      - last_modified_date
+                      - download_url
+                  value_lists:
+                    type: array
+                    description: Present only with header `X-API-Value-Lists = include`
+                    readOnly: true
+                    items:
+                      type: object
+                    maxItems: 0
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - admissions.candidate_files:list
+  /admissions/candidate_files/{id}:
+    get:
+      tags:
+      - Admission Candidate Files
+      summary: Read Admission Candidate Files
+      description: "Files on admission candidates' records, in file classifications the school marks \"Include In Admission Review\". This is the set of files staff see in admission review, including files families upload through the Admission Portal checklist. Staff role restrictions on those classifications don't apply here: the school shares them by granting this endpoint's scopes.\n\n             Only original files on candidates are returned: people with an admission record. download_url is a link that expires after 1 hour, so download the file right after reading it, or read the file by id again for a new link. download_url is null until the file passes its virus scan.\n\n             year_applying_for is the year of the application the file belongs to. Use on_or_after_last_modified_date to fetch only new and changed files.\n\nDefault criteria:\n\n- `table_name` is in (Person_Admission_Checklist, Person_Admission, Application, Person)\n- `include_in_admission_review` equal to `true`\n\
+        - `file_fk` equal to 0\n- `id_not` not equal to 0\n- `is_candidate` is not `null`"
+      operationId: read_admission_candidate_files
+      parameters:
+      - name: id
+        in: path
+        description: File ID
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      person_id:
+                        type: integer
+                        description: Admission Candidate ID
+                        readOnly: true
+                      year_applying_for:
+                        type: integer
+                        description: Admission Candidate Year Applying For
+                        readOnly: true
+                      classification_id:
+                        type: integer
+                        description: Classification ID
+                      classification:
+                        type: string
+                        description: Classification
+                      description:
+                        type: string
+                        description: Description (Text)
+                        maxLength: 1000
+                      file_name:
+                        type: string
+                        description: Name
+                        maxLength: 1000
+                      mime_type:
+                        type: string
+                        description: MIME Type
+                        maxLength: 100
+                      size:
+                        type: integer
+                        description: Size
+                      date_published:
+                        type: string
+                        format: date
+                        description: Date Published
+                      last_modified_date:
+                        type: string
+                        format: date-time
+                        description: Last Modified Date
+                        readOnly: true
+                      download_url:
+                        type: string
+                        description: Admission Candidate File Download
+                        readOnly: true
+                    required:
+                    - id
+                    - person_id
+                    - year_applying_for
+                    - classification_id
+                    - classification
+                    - description
+                    - file_name
+                    - mime_type
+                    - size
+                    - date_published
+                    - last_modified_date
+                    - download_url
+                  value_lists:
+                    type: array
+                    description: Present only with header `X-API-Value-Lists = include`
+                    readOnly: true
+                    items:
+                      type: object
+                    maxItems: 0
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - admissions.candidate_files:read
 components:
   securitySchemes:
     access_token:
@@ -88265,6 +88555,8 @@ components:
             academics.subjects:list: 'List Academics: Subjects'
             academics.subjects:read: 'Read Academics: Subjects'
             academics.teacher_daily_schedules:list: 'List Academics: Teacher Daily Schedules'
+            admissions.candidate_files:list: List Admission Candidate Files
+            admissions.candidate_files:read: Read Admission Candidate Files
             admission.applicants.relationships:create: 'Create Admission: Applicant Relationships'
             admission.applicants.relationships:list: 'List Admission: Applicant Relationships'
             admission.applicants.relationships:read: 'Read Admission: Applicant Relationships'

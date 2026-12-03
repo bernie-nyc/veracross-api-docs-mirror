@@ -2,8 +2,8 @@
   "source": "https://api-docs.veracross.com",
   "workspace_slug": "veracross",
   "workspace_id": 8075,
-  "node_count": 622,
-  "fetched": 622,
+  "node_count": 624,
+  "fetched": 624,
   "errors": [],
   "articles": [
     {
@@ -30,11 +30,6 @@
       "path": "docs/support.md",
       "title": "Support",
       "source": "https://api-docs.veracross.com/api/v1/projects/cHJqOjEzMTIxNQ/nodes/l8qgn27w9qtcn"
-    },
-    {
-      "path": "docs/changelogs/Authorization-API.recent.md",
-      "title": "Authorization API - Recent Changelog",
-      "source": "https://api-docs.veracross.com/api/v1/projects/cHJqOjQ3NTA5/nodes/5d3497c68e82c"
     },
     {
       "path": "docs/changelogs/Files-API.full.md",
@@ -65,11 +60,6 @@
       "path": "docs/guides/making-a-files-api-request.md",
       "title": "Making a Files API request",
       "source": "https://api-docs.veracross.com/api/v1/projects/cHJqOjQ3NTA5/nodes/b6e83e47f9c80"
-    },
-    {
-      "path": "docs/changelogs/Authorization-API.full.md",
-      "title": "Authorization API - Full Changelog",
-      "source": "https://api-docs.veracross.com/api/v1/projects/cHJqOjQ3NTA5/nodes/b50fe9398a454"
     },
     {
       "path": "docs/concepts/general-principles.md",
@@ -135,6 +125,16 @@
       "path": "docs/guides/creating-an-sso-integration.md",
       "title": "Creating an SSO Integration",
       "source": "https://api-docs.veracross.com/api/v1/projects/cHJqOjQ3NTA5/nodes/5fb9f96bc480a"
+    },
+    {
+      "path": "docs/changelogs/Authorization-API.full.md",
+      "title": "Authorization API - Full Changelog",
+      "source": "https://api-docs.veracross.com/api/v1/projects/cHJqOjQ3NTA5/nodes/b50fe9398a454"
+    },
+    {
+      "path": "docs/changelogs/Authorization-API.recent.md",
+      "title": "Authorization API - Recent Changelog",
+      "source": "https://api-docs.veracross.com/api/v1/projects/cHJqOjQ3NTA5/nodes/5d3497c68e82c"
     }
   ],
   "specs": [
@@ -154,10 +154,10 @@
     },
     {
       "path": "reference/Data-API.yaml",
-      "operations": 486,
+      "operations": 488,
       "missing_ops": 0,
       "models": 2,
-      "paths": 326
+      "paths": 328
     },
     {
       "path": "reference/Files-API.yaml",
@@ -174,5 +174,5 @@
       "paths": 7
     }
   ],
-  "generated_at": "2026-12-02T06:43:50Z"
+  "generated_at": "2026-12-03T06:44:43Z"
 }

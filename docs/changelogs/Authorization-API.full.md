@@ -1,5 +1,15 @@
 # Authorization API - Full Changelog
 
+## December 2026
+
+### 2026-12-02
+
+#### POST /oauth/token
+
+|    | Description |
+|----|-------------|
+| <img src='https://assets.veracross.com/_documentation/api/icons/info.svg' alt='info' width='16' height='16' style='max-width: 16px; padding-top: 4px; pointer-events: none;'> | For OIDC integrations, the `iss` claim of the `id_token` now uses the domain where the token is requested. It now matches the `issuer` returned by `GET /.well-known/openid-configuration` on the same domain. Integrations that request tokens on the `.au` or `.eu` domains and are configured to expect a `.com` issuer need to update that setting. |
+
 ## October 2025
 
 ### 2025-10-27
