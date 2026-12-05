@@ -42,11 +42,11 @@ tags:
 - name: 'Academics: Student Daily Schedules'
 - name: 'Academics: Subjects'
 - name: 'Academics: Teacher Daily Schedules'
-- name: Admission Candidate Files
 - name: 'Admission: Applicant Relationships'
 - name: 'Admission: Applicants'
 - name: 'Admission: Application Checklists'
 - name: 'Admission: Applications'
+- name: 'Admission: Candidate Files'
 - name: 'Admission: Citizenships'
 - name: 'Admission: Configuration - Checklists'
 - name: 'Admission: Configuration - Years'
@@ -36310,7 +36310,9 @@ paths:
       description: 'Default criteria:
 
 
-        - `Role` is in (2, 3)'
+        - `role_restriction` is in (2, 3)
+
+        - `role` is in (2, 3)'
       operationId: list_alumni_demographics
       parameters:
       - name: first_name
@@ -36360,6 +36362,11 @@ paths:
       - name: last_grade_enrolled_at
         in: query
         description: Last Grade Enrolled At
+        schema:
+          type: integer
+      - name: role
+        in: query
+        description: Role
         schema:
           type: integer
       - name: on_or_after_entry_date
@@ -36530,6 +36537,7 @@ paths:
                             - first_grade_enrolled_at
                             - last_year_enrolled
                             - last_grade_enrolled_at
+                            - role
                         items:
                           type: array
                           description: An array of value list items whose `id` field matches the value in the response data
@@ -36605,228 +36613,6 @@ paths:
       security:
       - access_token:
         - alumni.demographics:list
-  /alumni/demographics/{id}:
-    get:
-      tags:
-      - 'Alumni: Demographics'
-      summary: 'Read Alumni: Demographics'
-      description: 'Default criteria:
-
-
-        - `Role` is in (2, 3)'
-      operationId: read_alumni_demographics
-      parameters:
-      - name: id
-        in: path
-        description: Person ID
-        required: true
-        schema:
-          type: integer
-      responses:
-        '200':
-          description: OK
-          headers:
-            X-API-Revision:
-              description: API Revision
-              schema:
-                type: string
-              required: true
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: object
-                    properties:
-                      household_id:
-                        type: integer
-                        description: Household ID
-                        readOnly: true
-                      name_prefix:
-                        type: string
-                        description: Description
-                        readOnly: true
-                      first_name:
-                        type: string
-                        description: First Name
-                        maxLength: 50
-                      middle_name:
-                        type: string
-                        description: Middle Name
-                        maxLength: 50
-                      last_name:
-                        type: string
-                        description: Last Name
-                        maxLength: 50
-                      maiden_name:
-                        type: string
-                        description: Maiden Name
-                        maxLength: 50
-                      name_suffix:
-                        type: string
-                        description: Description
-                        readOnly: true
-                      gender:
-                        type: integer
-                        description: Gender
-                      entry_date:
-                        type: string
-                        format: date
-                        description: 'Entry Date
-
-
-                          This is the original date on which the student started school. Should be the first day of the school year for new students, or a date during the school year for mid-year enrollees.'
-                      exit_date:
-                        type: string
-                        format: date
-                        description: 'Exit Date
-
-
-                          The last day the student was in school. Should be either the last day of the school year, or last day the student was in class.'
-                      graduation_year:
-                        type: integer
-                        description: Graduation Year
-                      years_enrolled:
-                        type: number
-                        description: 'Years Enrolled
-
-
-                          The number of years this student has been enrolled'
-                        readOnly: true
-                      first_year_enrolled:
-                        type: integer
-                        description: 'First Year Enrolled
-
-
-                          This is a calculated value, showing the first school year registered among the Enrollment History records showing  student&#39;s Enr History tab.'
-                        readOnly: true
-                      first_grade_enrolled_at:
-                        type: integer
-                        description: First Grade Enrolled At
-                        readOnly: true
-                      last_year_enrolled:
-                        type: integer
-                        description: 'Last Year Enrolled
-
-
-                          The school year on the most recent enrollment record that has either the EN: Newly Enrolled or the RE: Re-Enrolled status.'
-                        readOnly: true
-                      last_grade_enrolled_at:
-                        type: integer
-                        description: Last Grade Enrolled At
-                        readOnly: true
-                    required:
-                    - id
-                    - household_id
-                    - name_prefix
-                    - first_name
-                    - middle_name
-                    - last_name
-                    - maiden_name
-                    - name_suffix
-                    - gender
-                    - entry_date
-                    - exit_date
-                    - graduation_year
-                    - years_enrolled
-                    - first_year_enrolled
-                    - first_grade_enrolled_at
-                    - last_year_enrolled
-                    - last_grade_enrolled_at
-                  value_lists:
-                    type: array
-                    description: Present only with header `X-API-Value-Lists = include`
-                    readOnly: true
-                    items:
-                      type: object
-                      properties:
-                        fields:
-                          type: array
-                          description: An array of field names from `data` that this value list goes with
-                          items:
-                            type: string
-                            enum:
-                            - gender
-                            - first_year_enrolled
-                            - first_grade_enrolled_at
-                            - last_year_enrolled
-                            - last_grade_enrolled_at
-                        items:
-                          type: array
-                          description: An array of value list items whose `id` field matches the value in the response data
-                          items:
-                            type: object
-                            properties:
-                              description:
-                                type: string
-                              category:
-                                type: integer
-                              sort_key:
-                                type: integer
-                              obsolete:
-                                type: boolean
-                            required:
-                            - id
-                            - description
-                            - sort_key
-                        categories:
-                          type: array
-                          description: An array of "category" objects, which allow you to partition the value list items according to their category field
-                          items:
-                            type: object
-                            properties:
-                              description:
-                                type: string
-                              sort_key:
-                                type: integer
-                            required:
-                            - id
-                            - description
-                            - sort_key
-                      required:
-                      - fields
-                      - items
-                      - categories
-                required:
-                - data
-        4XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-        5XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-      security:
-      - access_token:
-        - alumni.demographics:read
   /athletics/sports:
     get:
       tags:
@@ -45433,1505 +45219,6 @@ paths:
       security:
       - access_token:
         - event_representatives:list
-  /events/athletics:
-    get:
-      tags:
-      - 'Events: Athletics'
-      summary: 'List Events: Athletics'
-      description: 'Default criteria:
-
-
-        - `event_type_id` is in (17, 19, 18, 22, 21, 20)
-
-        - `public` equal to `true`
-
-        - `start_date_reference` greater than or equal to `{calendar_reference_date}`'
-      operationId: list_events_athletics
-      parameters:
-      - name: school_level
-        in: query
-        description: 'School Level
-
-
-          The school level associated with this event.
-
-
-
-
-          Within the context of parent/teacher conferences, this field is used in conjunction with the Grade Level field to determine who is eligible to sign up for a conference. Example: if School Level = Upper School and Grade Level = Grade 8, any parent of a student in Upper School OR Grade 8 is eligible to sign up for the conference slot.'
-        schema:
-          type: integer
-      - name: internal_class_id
-        in: query
-        description: Internal Class ID
-        schema:
-          type: integer
-      - name: event_type
-        in: query
-        description: Event Type
-        schema:
-          type: integer
-      - name: internal_team_id
-        in: query
-        description: Internal Group ID
-        schema:
-          type: integer
-      - name: on_or_before_start_date
-        in: query
-        description: Start Date
-        schema:
-          type: string
-          format: date
-      - name: on_or_after_start_date
-        in: query
-        description: Start Date
-        schema:
-          type: string
-          format: date
-      - name: on_or_before_end_date
-        in: query
-        description: End Date
-        schema:
-          type: string
-          format: date
-          maxLength: 10
-      - name: on_or_after_end_date
-        in: query
-        description: End Date
-        schema:
-          type: string
-          format: date
-          maxLength: 10
-      - name: on_or_after_update_date
-        in: query
-        description: Update Date
-        schema:
-          type: string
-          format: date
-      - name: on_or_before_update_date
-        in: query
-        description: Update Date
-        schema:
-          type: string
-          format: date
-      - name: public
-        in: query
-        description: Display On Public Calendar
-        schema:
-          type: boolean
-      - name: is_series_template
-        in: query
-        description: 'Series Master Event
-
-
-          If selected, individual events will be created for each day that the event takes place'
-        schema:
-          type: boolean
-      - name: attendance_taken
-        in: query
-        description: Attendance Taken
-        schema:
-          type: integer
-      responses:
-        '200':
-          description: OK
-          headers:
-            X-API-Revision:
-              description: API Revision
-              schema:
-                type: string
-              required: true
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                        event_type_id:
-                          type: integer
-                          description: Event Type
-                        event_type_description:
-                          type: string
-                          description: Event Type Description
-                          readOnly: true
-                        description:
-                          type: string
-                          description: Description
-                          maxLength: 200
-                        school_level_id:
-                          type: integer
-                          description: 'School Level
-
-
-                            The school level associated with this event.
-
-
-
-
-                            Within the context of parent/teacher conferences, this field is used in conjunction with the Grade Level field to determine who is eligible to sign up for a conference. Example: if School Level = Upper School and Grade Level = Grade 8, any parent of a student in Upper School OR Grade 8 is eligible to sign up for the conference slot.'
-                        school_level_description:
-                          type: string
-                          description: School Level Description
-                          readOnly: true
-                        internal_team_id:
-                          type: integer
-                          description: Internal Group ID
-                        internal_class_id:
-                          type: integer
-                          description: Internal Class ID
-                          readOnly: true
-                        team_description:
-                          type: string
-                          description: Primary Group Name
-                          readOnly: true
-                        athletic_opponent:
-                          type: string
-                          description: Opponent
-                        game_type_id:
-                          type: integer
-                          description: Game Type
-                        game_type_description:
-                          type: string
-                          description: Game Type Description
-                          readOnly: true
-                        home_away_id:
-                          type: integer
-                          description: Home/Away
-                        home_away_description:
-                          type: string
-                          description: Home/Away Description
-                          readOnly: true
-                        out_of_conference:
-                          type: boolean
-                          description: Out Of Conference
-                        make_up:
-                          type: boolean
-                          description: Make-Up
-                        destination_organization:
-                          type: string
-                          description: 'Destination Organization
-
-
-                            The external Organization where this event will be located.  For athletic events, should only be specified if different from the Opponent field.'
-                          readOnly: true
-                        destination_organization_id:
-                          type: integer
-                          description: 'Destination Organization ID
-
-
-                            The external Organization where this event will be located.  For athletic events, should only be specified if different from the Opponent field.'
-                        location:
-                          type: string
-                          description: 'Internal Location Resource Description
-
-
-                            The description of the internal resource for this event.'
-                          readOnly: true
-                        depart_from:
-                          type: string
-                          description: Depart From
-                          maxLength: 50
-                        class_departure_time:
-                          type: string
-                          description: Class Departure Time
-                          maxLength: 8
-                        campus_departure_time:
-                          type: string
-                          description: Campus Departure Time
-                          maxLength: 8
-                        transportation_id:
-                          type: integer
-                          description: Transportation
-                        transportation_description:
-                          type: string
-                          description: Transportation Description
-                          readOnly: true
-                        transportation_resource:
-                          type: string
-                          description: Transportation Resource
-                          readOnly: true
-                        transportation_resource_id:
-                          type: integer
-                          description: Transportation Resource ID
-                        google_map:
-                          type: string
-                          description: Map
-                          readOnly: true
-                        google_directions_from_school:
-                          type: string
-                          description: Directions from School
-                          readOnly: true
-                        event_status_id:
-                          type: integer
-                          description: Event Status
-                        event_status_description:
-                          type: string
-                          description: Event Status Description
-                          readOnly: true
-                        start_date:
-                          type: string
-                          format: date
-                          description: Start Date
-                        end_date:
-                          type: string
-                          description: End Date
-                          maxLength: 10
-                        start_time:
-                          type: string
-                          description: Start Time
-                          maxLength: 8
-                        end_time:
-                          type: string
-                          description: End Time
-                          maxLength: 8
-                        venue_departure_time:
-                          type: string
-                          description: Venue Departure Time
-                          maxLength: 8
-                        campus_return_time:
-                          type: string
-                          description: Campus Return Time
-                          maxLength: 8
-                        notes:
-                          type: string
-                          description: Notes
-                          maxLength: 1000
-                        game_outcome_id:
-                          type: integer
-                          description: Game Outcome
-                        game_outcome_description:
-                          type: string
-                          description: Game Outcome Description
-                          readOnly: true
-                        game_score_us:
-                          type: number
-                          description: Score - Us
-                        game_score_opponent:
-                          type: number
-                          description: Score - Opponent
-                        placement_id:
-                          type: integer
-                          description: Game Placement
-                        placement_description:
-                          type: string
-                          description: Game Placement Description
-                          readOnly: true
-                        overtime:
-                          type: boolean
-                          description: Overtime
-                        summary:
-                          type: string
-                          description: Summary
-                          maxLength: 1500
-                        update_date:
-                          type: string
-                          format: date
-                          description: Update Date
-                        public:
-                          type: boolean
-                          description: Display On Public Calendar
-                        series_template:
-                          type: boolean
-                          description: 'Series Master Event
-
-
-                            If selected, individual events will be created for each day that the event takes place'
-                        daily_attendance_status:
-                          type: integer
-                          description: 'Daily Attendance Status
-
-
-                            The daily attendance status that will be used for students who participate in this event. This value will be applied to daily attendance for all the students affected by this event. Leaving this value set as &quot;none specified&quot; will leave the daily attendance status as &quot;Present&quot; for all the students.'
-                        class_attendance_status:
-                          type: integer
-                          description: 'Class Attendance Status
-
-
-                            The class attendance status that will be used for students who participate in this event. This value will be applied to class attendance for all the classes affected by this event between Class Departure Time and Campus Return Time.'
-                        attendance_taken:
-                          type: integer
-                          description: Attendance Taken
-                        display_on_parent_calendar:
-                          type: boolean
-                          description: Display On Parent Calendar
-                        display_on_student_calendar:
-                          type: boolean
-                          description: Display On Student Calendar
-                        display_on_staff_faculty_calendar:
-                          type: boolean
-                          description: Display On Staff/Faculty Calendar
-                        display_on_alumni_calendar:
-                          type: boolean
-                          description: Display On Alumni Calendar
-                        display_on_group_members_calendar:
-                          type: boolean
-                          description: Display On Group Members Calendar
-                      required:
-                      - id
-                      - event_type_id
-                      - event_type_description
-                      - description
-                      - school_level_id
-                      - school_level_description
-                      - internal_team_id
-                      - internal_class_id
-                      - team_description
-                      - athletic_opponent
-                      - game_type_id
-                      - game_type_description
-                      - home_away_id
-                      - home_away_description
-                      - out_of_conference
-                      - make_up
-                      - destination_organization
-                      - destination_organization_id
-                      - location
-                      - depart_from
-                      - class_departure_time
-                      - campus_departure_time
-                      - transportation_id
-                      - transportation_description
-                      - transportation_resource
-                      - transportation_resource_id
-                      - google_map
-                      - google_directions_from_school
-                      - event_status_id
-                      - event_status_description
-                      - start_date
-                      - end_date
-                      - start_time
-                      - end_time
-                      - venue_departure_time
-                      - campus_return_time
-                      - notes
-                      - game_outcome_id
-                      - game_outcome_description
-                      - game_score_us
-                      - game_score_opponent
-                      - placement_id
-                      - placement_description
-                      - overtime
-                      - summary
-                      - update_date
-                      - public
-                      - series_template
-                      - daily_attendance_status
-                      - class_attendance_status
-                      - attendance_taken
-                      - display_on_parent_calendar
-                      - display_on_student_calendar
-                      - display_on_staff_faculty_calendar
-                      - display_on_alumni_calendar
-                      - display_on_group_members_calendar
-                  value_lists:
-                    type: array
-                    description: Present only with header `X-API-Value-Lists = include`
-                    readOnly: true
-                    items:
-                      type: object
-                      properties:
-                        fields:
-                          type: array
-                          description: An array of field names from `data` that this value list goes with
-                          items:
-                            type: string
-                            enum:
-                            - event_type_id
-                            - school_level_id
-                            - game_type_id
-                            - home_away_id
-                            - transportation_id
-                            - event_status_id
-                            - game_outcome_id
-                            - placement_id
-                            - event_type
-                            - daily_attendance_status
-                            - class_attendance_status
-                            - attendance_taken
-                        items:
-                          type: array
-                          description: An array of value list items whose `id` field matches the value in the response data
-                          items:
-                            type: object
-                            properties:
-                              description:
-                                type: string
-                              category:
-                                type: integer
-                              sort_key:
-                                type: integer
-                              obsolete:
-                                type: boolean
-                            required:
-                            - id
-                            - description
-                            - sort_key
-                        categories:
-                          type: array
-                          description: An array of "category" objects, which allow you to partition the value list items according to their category field
-                          items:
-                            type: object
-                            properties:
-                              description:
-                                type: string
-                              sort_key:
-                                type: integer
-                            required:
-                            - id
-                            - description
-                            - sort_key
-                      required:
-                      - fields
-                      - items
-                      - categories
-                required:
-                - data
-        4XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-        5XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-      security:
-      - access_token:
-        - events.athletics:list
-    post:
-      tags:
-      - 'Events: Athletics'
-      summary: 'Create Events: Athletics'
-      description: 'Default criteria:
-
-
-        - `event_type_id` is in (17, 19, 18, 22, 21, 20)
-
-        - `public` equal to `true`
-
-        - `start_date_reference` greater than or equal to `{calendar_reference_date}`'
-      operationId: create_events_athletics
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                data:
-                  type: object
-                  properties:
-                    event_type_id:
-                      type: integer
-                      description: Event Type
-                    event_type_description:
-                      type: string
-                      description: Event Type Description
-                      readOnly: true
-                    description:
-                      type: string
-                      description: Description
-                      maxLength: 200
-                    school_level_id:
-                      type: integer
-                      description: 'School Level
-
-
-                        The school level associated with this event.
-
-
-
-
-                        Within the context of parent/teacher conferences, this field is used in conjunction with the Grade Level field to determine who is eligible to sign up for a conference. Example: if School Level = Upper School and Grade Level = Grade 8, any parent of a student in Upper School OR Grade 8 is eligible to sign up for the conference slot.'
-                    school_level_description:
-                      type: string
-                      description: School Level Description
-                      readOnly: true
-                    internal_team_id:
-                      type: integer
-                      description: Internal Group ID
-                    internal_class_id:
-                      type: integer
-                      description: Internal Class ID
-                      readOnly: true
-                    team_description:
-                      type: string
-                      description: Primary Group Name
-                      readOnly: true
-                    athletic_opponent:
-                      type: string
-                      description: Opponent
-                    game_type_id:
-                      type: integer
-                      description: Game Type
-                    game_type_description:
-                      type: string
-                      description: Game Type Description
-                      readOnly: true
-                    home_away_id:
-                      type: integer
-                      description: Home/Away
-                    home_away_description:
-                      type: string
-                      description: Home/Away Description
-                      readOnly: true
-                    out_of_conference:
-                      type: boolean
-                      description: Out Of Conference
-                    make_up:
-                      type: boolean
-                      description: Make-Up
-                    destination_organization:
-                      type: string
-                      description: 'Destination Organization
-
-
-                        The external Organization where this event will be located.  For athletic events, should only be specified if different from the Opponent field.'
-                      readOnly: true
-                    destination_organization_id:
-                      type: integer
-                      description: 'Destination Organization ID
-
-
-                        The external Organization where this event will be located.  For athletic events, should only be specified if different from the Opponent field.'
-                    location:
-                      type: string
-                      description: 'Internal Location Resource Description
-
-
-                        The description of the internal resource for this event.'
-                      readOnly: true
-                    depart_from:
-                      type: string
-                      description: Depart From
-                      maxLength: 50
-                    class_departure_time:
-                      type: string
-                      description: Class Departure Time
-                      maxLength: 8
-                    campus_departure_time:
-                      type: string
-                      description: Campus Departure Time
-                      maxLength: 8
-                    transportation_id:
-                      type: integer
-                      description: Transportation
-                    transportation_description:
-                      type: string
-                      description: Transportation Description
-                      readOnly: true
-                    transportation_resource:
-                      type: string
-                      description: Transportation Resource
-                      readOnly: true
-                    transportation_resource_id:
-                      type: integer
-                      description: Transportation Resource ID
-                    google_map:
-                      type: string
-                      description: Map
-                      readOnly: true
-                    google_directions_from_school:
-                      type: string
-                      description: Directions from School
-                      readOnly: true
-                    event_status_id:
-                      type: integer
-                      description: Event Status
-                    event_status_description:
-                      type: string
-                      description: Event Status Description
-                      readOnly: true
-                    start_date:
-                      type: string
-                      format: date
-                      description: Start Date
-                    end_date:
-                      type: string
-                      description: End Date
-                      maxLength: 10
-                    start_time:
-                      type: string
-                      description: Start Time
-                      maxLength: 8
-                    end_time:
-                      type: string
-                      description: End Time
-                      maxLength: 8
-                    venue_departure_time:
-                      type: string
-                      description: Venue Departure Time
-                      maxLength: 8
-                    campus_return_time:
-                      type: string
-                      description: Campus Return Time
-                      maxLength: 8
-                    notes:
-                      type: string
-                      description: Notes
-                      maxLength: 1000
-                    game_outcome_id:
-                      type: integer
-                      description: Game Outcome
-                    game_outcome_description:
-                      type: string
-                      description: Game Outcome Description
-                      readOnly: true
-                    game_score_us:
-                      type: number
-                      description: Score - Us
-                    game_score_opponent:
-                      type: number
-                      description: Score - Opponent
-                    placement_id:
-                      type: integer
-                      description: Game Placement
-                    placement_description:
-                      type: string
-                      description: Game Placement Description
-                      readOnly: true
-                    overtime:
-                      type: boolean
-                      description: Overtime
-                    summary:
-                      type: string
-                      description: Summary
-                      maxLength: 1500
-                    update_date:
-                      type: string
-                      format: date
-                      description: Update Date
-                    public:
-                      type: boolean
-                      description: Display On Public Calendar
-                    series_template:
-                      type: boolean
-                      description: 'Series Master Event
-
-
-                        If selected, individual events will be created for each day that the event takes place'
-                    daily_attendance_status:
-                      type: integer
-                      description: 'Daily Attendance Status
-
-
-                        The daily attendance status that will be used for students who participate in this event. This value will be applied to daily attendance for all the students affected by this event. Leaving this value set as &quot;none specified&quot; will leave the daily attendance status as &quot;Present&quot; for all the students.'
-                    class_attendance_status:
-                      type: integer
-                      description: 'Class Attendance Status
-
-
-                        The class attendance status that will be used for students who participate in this event. This value will be applied to class attendance for all the classes affected by this event between Class Departure Time and Campus Return Time.'
-                    attendance_taken:
-                      type: integer
-                      description: Attendance Taken
-                    display_on_parent_calendar:
-                      type: boolean
-                      description: Display On Parent Calendar
-                    display_on_student_calendar:
-                      type: boolean
-                      description: Display On Student Calendar
-                    display_on_staff_faculty_calendar:
-                      type: boolean
-                      description: Display On Staff/Faculty Calendar
-                    display_on_alumni_calendar:
-                      type: boolean
-                      description: Display On Alumni Calendar
-                    display_on_group_members_calendar:
-                      type: boolean
-                      description: Display On Group Members Calendar
-                  required:
-                  - event_type_id
-                  - start_date
-              required:
-              - data
-      responses:
-        '201':
-          description: Created
-          headers:
-            X-API-Revision:
-              description: API Revision
-              schema:
-                type: string
-              required: true
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: object
-                    properties: {}
-                    required:
-                    - id
-                required:
-                - data
-        4XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-        5XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-      security:
-      - access_token:
-        - events.athletics:create
-  /events/athletics/{event_id}:
-    patch:
-      tags:
-      - 'Events: Athletics'
-      summary: 'Update Events: Athletics'
-      description: 'Default criteria:
-
-
-        - `event_type_id` is in (17, 19, 18, 22, 21, 20)'
-      operationId: update_events_athletics
-      parameters:
-      - name: event_id
-        in: path
-        description: Event ID
-        required: true
-        schema:
-          type: integer
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                data:
-                  type: object
-                  properties:
-                    event_type_id:
-                      type: integer
-                      description: Event Type
-                    event_type_description:
-                      type: string
-                      description: Event Type Description
-                      readOnly: true
-                    description:
-                      type: string
-                      description: Description
-                      maxLength: 200
-                    school_level_id:
-                      type: integer
-                      description: 'School Level
-
-
-                        The school level associated with this event.
-
-
-
-
-                        Within the context of parent/teacher conferences, this field is used in conjunction with the Grade Level field to determine who is eligible to sign up for a conference. Example: if School Level = Upper School and Grade Level = Grade 8, any parent of a student in Upper School OR Grade 8 is eligible to sign up for the conference slot.'
-                    school_level_description:
-                      type: string
-                      description: School Level Description
-                      readOnly: true
-                    internal_team_id:
-                      type: integer
-                      description: Internal Group ID
-                    internal_class_id:
-                      type: integer
-                      description: Internal Class ID
-                      readOnly: true
-                    team_description:
-                      type: string
-                      description: Primary Group Name
-                      readOnly: true
-                    athletic_opponent:
-                      type: string
-                      description: Opponent
-                    game_type_id:
-                      type: integer
-                      description: Game Type
-                    game_type_description:
-                      type: string
-                      description: Game Type Description
-                      readOnly: true
-                    home_away_id:
-                      type: integer
-                      description: Home/Away
-                    home_away_description:
-                      type: string
-                      description: Home/Away Description
-                      readOnly: true
-                    out_of_conference:
-                      type: boolean
-                      description: Out Of Conference
-                    make_up:
-                      type: boolean
-                      description: Make-Up
-                    destination_organization:
-                      type: string
-                      description: 'Destination Organization
-
-
-                        The external Organization where this event will be located.  For athletic events, should only be specified if different from the Opponent field.'
-                      readOnly: true
-                    destination_organization_id:
-                      type: integer
-                      description: 'Destination Organization ID
-
-
-                        The external Organization where this event will be located.  For athletic events, should only be specified if different from the Opponent field.'
-                    location:
-                      type: string
-                      description: 'Internal Location Resource Description
-
-
-                        The description of the internal resource for this event.'
-                      readOnly: true
-                    depart_from:
-                      type: string
-                      description: Depart From
-                      maxLength: 50
-                    class_departure_time:
-                      type: string
-                      description: Class Departure Time
-                      maxLength: 8
-                    campus_departure_time:
-                      type: string
-                      description: Campus Departure Time
-                      maxLength: 8
-                    transportation_id:
-                      type: integer
-                      description: Transportation
-                    transportation_description:
-                      type: string
-                      description: Transportation Description
-                      readOnly: true
-                    transportation_resource:
-                      type: string
-                      description: Transportation Resource
-                      readOnly: true
-                    transportation_resource_id:
-                      type: integer
-                      description: Transportation Resource ID
-                    google_map:
-                      type: string
-                      description: Map
-                      readOnly: true
-                    google_directions_from_school:
-                      type: string
-                      description: Directions from School
-                      readOnly: true
-                    event_status_id:
-                      type: integer
-                      description: Event Status
-                    event_status_description:
-                      type: string
-                      description: Event Status Description
-                      readOnly: true
-                    start_date:
-                      type: string
-                      format: date
-                      description: Start Date
-                    end_date:
-                      type: string
-                      description: End Date
-                      maxLength: 10
-                    start_time:
-                      type: string
-                      description: Start Time
-                      maxLength: 8
-                    end_time:
-                      type: string
-                      description: End Time
-                      maxLength: 8
-                    venue_departure_time:
-                      type: string
-                      description: Venue Departure Time
-                      maxLength: 8
-                    campus_return_time:
-                      type: string
-                      description: Campus Return Time
-                      maxLength: 8
-                    notes:
-                      type: string
-                      description: Notes
-                      maxLength: 1000
-                    game_outcome_id:
-                      type: integer
-                      description: Game Outcome
-                    game_outcome_description:
-                      type: string
-                      description: Game Outcome Description
-                      readOnly: true
-                    game_score_us:
-                      type: number
-                      description: Score - Us
-                    game_score_opponent:
-                      type: number
-                      description: Score - Opponent
-                    placement_id:
-                      type: integer
-                      description: Game Placement
-                    placement_description:
-                      type: string
-                      description: Game Placement Description
-                      readOnly: true
-                    overtime:
-                      type: boolean
-                      description: Overtime
-                    summary:
-                      type: string
-                      description: Summary
-                      maxLength: 1500
-                    update_date:
-                      type: string
-                      format: date
-                      description: Update Date
-                    public:
-                      type: boolean
-                      description: Display On Public Calendar
-                    series_template:
-                      type: boolean
-                      description: 'Series Master Event
-
-
-                        If selected, individual events will be created for each day that the event takes place'
-                    daily_attendance_status:
-                      type: integer
-                      description: 'Daily Attendance Status
-
-
-                        The daily attendance status that will be used for students who participate in this event. This value will be applied to daily attendance for all the students affected by this event. Leaving this value set as &quot;none specified&quot; will leave the daily attendance status as &quot;Present&quot; for all the students.'
-                    class_attendance_status:
-                      type: integer
-                      description: 'Class Attendance Status
-
-
-                        The class attendance status that will be used for students who participate in this event. This value will be applied to class attendance for all the classes affected by this event between Class Departure Time and Campus Return Time.'
-                    attendance_taken:
-                      type: integer
-                      description: Attendance Taken
-                    display_on_parent_calendar:
-                      type: boolean
-                      description: Display On Parent Calendar
-                    display_on_student_calendar:
-                      type: boolean
-                      description: Display On Student Calendar
-                    display_on_staff_faculty_calendar:
-                      type: boolean
-                      description: Display On Staff/Faculty Calendar
-                    display_on_alumni_calendar:
-                      type: boolean
-                      description: Display On Alumni Calendar
-                    display_on_group_members_calendar:
-                      type: boolean
-                      description: Display On Group Members Calendar
-              required:
-              - data
-      responses:
-        '204':
-          description: No Content
-          headers:
-            X-API-Revision:
-              description: API Revision
-              schema:
-                type: string
-              required: true
-        4XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-        5XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-      security:
-      - access_token:
-        - events.athletics:update
-    get:
-      tags:
-      - 'Events: Athletics'
-      summary: 'Read Events: Athletics'
-      description: 'Default criteria:
-
-
-        - `event_type_id` is in (17, 19, 18, 22, 21, 20)'
-      operationId: read_events_athletics
-      parameters:
-      - name: event_id
-        in: path
-        description: Event ID
-        required: true
-        schema:
-          type: integer
-      responses:
-        '200':
-          description: OK
-          headers:
-            X-API-Revision:
-              description: API Revision
-              schema:
-                type: string
-              required: true
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: object
-                    properties:
-                      event_type_id:
-                        type: integer
-                        description: Event Type
-                      event_type_description:
-                        type: string
-                        description: Event Type Description
-                        readOnly: true
-                      description:
-                        type: string
-                        description: Description
-                        maxLength: 200
-                      school_level_id:
-                        type: integer
-                        description: 'School Level
-
-
-                          The school level associated with this event.
-
-
-
-
-                          Within the context of parent/teacher conferences, this field is used in conjunction with the Grade Level field to determine who is eligible to sign up for a conference. Example: if School Level = Upper School and Grade Level = Grade 8, any parent of a student in Upper School OR Grade 8 is eligible to sign up for the conference slot.'
-                      school_level_description:
-                        type: string
-                        description: School Level Description
-                        readOnly: true
-                      internal_team_id:
-                        type: integer
-                        description: Internal Group ID
-                      internal_class_id:
-                        type: integer
-                        description: Internal Class ID
-                        readOnly: true
-                      team_description:
-                        type: string
-                        description: Primary Group Name
-                        readOnly: true
-                      athletic_opponent:
-                        type: string
-                        description: Opponent
-                      game_type_id:
-                        type: integer
-                        description: Game Type
-                      game_type_description:
-                        type: string
-                        description: Game Type Description
-                        readOnly: true
-                      home_away_id:
-                        type: integer
-                        description: Home/Away
-                      home_away_description:
-                        type: string
-                        description: Home/Away Description
-                        readOnly: true
-                      out_of_conference:
-                        type: boolean
-                        description: Out Of Conference
-                      make_up:
-                        type: boolean
-                        description: Make-Up
-                      destination_organization:
-                        type: string
-                        description: 'Destination Organization
-
-
-                          The external Organization where this event will be located.  For athletic events, should only be specified if different from the Opponent field.'
-                        readOnly: true
-                      destination_organization_id:
-                        type: integer
-                        description: 'Destination Organization ID
-
-
-                          The external Organization where this event will be located.  For athletic events, should only be specified if different from the Opponent field.'
-                      location:
-                        type: string
-                        description: 'Internal Location Resource Description
-
-
-                          The description of the internal resource for this event.'
-                        readOnly: true
-                      depart_from:
-                        type: string
-                        description: Depart From
-                        maxLength: 50
-                      class_departure_time:
-                        type: string
-                        description: Class Departure Time
-                        maxLength: 8
-                      campus_departure_time:
-                        type: string
-                        description: Campus Departure Time
-                        maxLength: 8
-                      transportation_id:
-                        type: integer
-                        description: Transportation
-                      transportation_description:
-                        type: string
-                        description: Transportation Description
-                        readOnly: true
-                      transportation_resource:
-                        type: string
-                        description: Transportation Resource
-                        readOnly: true
-                      transportation_resource_id:
-                        type: integer
-                        description: Transportation Resource ID
-                      google_map:
-                        type: string
-                        description: Map
-                        readOnly: true
-                      google_directions_from_school:
-                        type: string
-                        description: Directions from School
-                        readOnly: true
-                      event_status_id:
-                        type: integer
-                        description: Event Status
-                      event_status_description:
-                        type: string
-                        description: Event Status Description
-                        readOnly: true
-                      start_date:
-                        type: string
-                        format: date
-                        description: Start Date
-                      end_date:
-                        type: string
-                        description: End Date
-                        maxLength: 10
-                      start_time:
-                        type: string
-                        description: Start Time
-                        maxLength: 8
-                      end_time:
-                        type: string
-                        description: End Time
-                        maxLength: 8
-                      venue_departure_time:
-                        type: string
-                        description: Venue Departure Time
-                        maxLength: 8
-                      campus_return_time:
-                        type: string
-                        description: Campus Return Time
-                        maxLength: 8
-                      notes:
-                        type: string
-                        description: Notes
-                        maxLength: 1000
-                      game_outcome_id:
-                        type: integer
-                        description: Game Outcome
-                      game_outcome_description:
-                        type: string
-                        description: Game Outcome Description
-                        readOnly: true
-                      game_score_us:
-                        type: number
-                        description: Score - Us
-                      game_score_opponent:
-                        type: number
-                        description: Score - Opponent
-                      placement_id:
-                        type: integer
-                        description: Game Placement
-                      placement_description:
-                        type: string
-                        description: Game Placement Description
-                        readOnly: true
-                      overtime:
-                        type: boolean
-                        description: Overtime
-                      summary:
-                        type: string
-                        description: Summary
-                        maxLength: 1500
-                      update_date:
-                        type: string
-                        format: date
-                        description: Update Date
-                      public:
-                        type: boolean
-                        description: Display On Public Calendar
-                      series_template:
-                        type: boolean
-                        description: 'Series Master Event
-
-
-                          If selected, individual events will be created for each day that the event takes place'
-                      daily_attendance_status:
-                        type: integer
-                        description: 'Daily Attendance Status
-
-
-                          The daily attendance status that will be used for students who participate in this event. This value will be applied to daily attendance for all the students affected by this event. Leaving this value set as &quot;none specified&quot; will leave the daily attendance status as &quot;Present&quot; for all the students.'
-                      class_attendance_status:
-                        type: integer
-                        description: 'Class Attendance Status
-
-
-                          The class attendance status that will be used for students who participate in this event. This value will be applied to class attendance for all the classes affected by this event between Class Departure Time and Campus Return Time.'
-                      attendance_taken:
-                        type: integer
-                        description: Attendance Taken
-                      display_on_parent_calendar:
-                        type: boolean
-                        description: Display On Parent Calendar
-                      display_on_student_calendar:
-                        type: boolean
-                        description: Display On Student Calendar
-                      display_on_staff_faculty_calendar:
-                        type: boolean
-                        description: Display On Staff/Faculty Calendar
-                      display_on_alumni_calendar:
-                        type: boolean
-                        description: Display On Alumni Calendar
-                      display_on_group_members_calendar:
-                        type: boolean
-                        description: Display On Group Members Calendar
-                    required:
-                    - id
-                    - event_type_id
-                    - event_type_description
-                    - description
-                    - school_level_id
-                    - school_level_description
-                    - internal_team_id
-                    - internal_class_id
-                    - team_description
-                    - athletic_opponent
-                    - game_type_id
-                    - game_type_description
-                    - home_away_id
-                    - home_away_description
-                    - out_of_conference
-                    - make_up
-                    - destination_organization
-                    - destination_organization_id
-                    - location
-                    - depart_from
-                    - class_departure_time
-                    - campus_departure_time
-                    - transportation_id
-                    - transportation_description
-                    - transportation_resource
-                    - transportation_resource_id
-                    - google_map
-                    - google_directions_from_school
-                    - event_status_id
-                    - event_status_description
-                    - start_date
-                    - end_date
-                    - start_time
-                    - end_time
-                    - venue_departure_time
-                    - campus_return_time
-                    - notes
-                    - game_outcome_id
-                    - game_outcome_description
-                    - game_score_us
-                    - game_score_opponent
-                    - placement_id
-                    - placement_description
-                    - overtime
-                    - summary
-                    - update_date
-                    - public
-                    - series_template
-                    - daily_attendance_status
-                    - class_attendance_status
-                    - attendance_taken
-                    - display_on_parent_calendar
-                    - display_on_student_calendar
-                    - display_on_staff_faculty_calendar
-                    - display_on_alumni_calendar
-                    - display_on_group_members_calendar
-                  value_lists:
-                    type: array
-                    description: Present only with header `X-API-Value-Lists = include`
-                    readOnly: true
-                    items:
-                      type: object
-                      properties:
-                        fields:
-                          type: array
-                          description: An array of field names from `data` that this value list goes with
-                          items:
-                            type: string
-                            enum:
-                            - event_type_id
-                            - school_level_id
-                            - game_type_id
-                            - home_away_id
-                            - transportation_id
-                            - event_status_id
-                            - game_outcome_id
-                            - placement_id
-                            - daily_attendance_status
-                            - class_attendance_status
-                            - attendance_taken
-                        items:
-                          type: array
-                          description: An array of value list items whose `id` field matches the value in the response data
-                          items:
-                            type: object
-                            properties:
-                              description:
-                                type: string
-                              category:
-                                type: integer
-                              sort_key:
-                                type: integer
-                              obsolete:
-                                type: boolean
-                            required:
-                            - id
-                            - description
-                            - sort_key
-                        categories:
-                          type: array
-                          description: An array of "category" objects, which allow you to partition the value list items according to their category field
-                          items:
-                            type: object
-                            properties:
-                              description:
-                                type: string
-                              sort_key:
-                                type: integer
-                            required:
-                            - id
-                            - description
-                            - sort_key
-                      required:
-                      - fields
-                      - items
-                      - categories
-                required:
-                - data
-        4XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-        5XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-      security:
-      - access_token:
-        - events.athletics:read
   /events/athletics_opponents:
     get:
       tags:
@@ -76916,6 +75203,1544 @@ paths:
       security:
       - access_token:
         - academics.classes:update
+  /events/athletics:
+    post:
+      tags:
+      - 'Events: Athletics'
+      summary: 'Create Events: Athletics'
+      description: 'Default criteria:
+
+
+        - `event_type_id` is in (17, 19, 18, 22, 21, 20)
+
+        - `public` equal to `true`
+
+        - `start_date_reference` greater than or equal to `{calendar_reference_date}`'
+      operationId: create_events_athletics
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    event_type_id:
+                      type: integer
+                      description: Event Type
+                    event_type_description:
+                      type: string
+                      description: Event Type Description
+                      readOnly: true
+                    description:
+                      type: string
+                      description: Description
+                      maxLength: 200
+                    school_level_id:
+                      type: integer
+                      description: 'School Level
+
+
+                        The school level associated with this event.
+
+
+
+
+                        Within the context of parent/teacher conferences, this field is used in conjunction with the Grade Level field to determine who is eligible to sign up for a conference. Example: if School Level = Upper School and Grade Level = Grade 8, any parent of a student in Upper School OR Grade 8 is eligible to sign up for the conference slot.'
+                    school_level_description:
+                      type: string
+                      description: School Level Description
+                      readOnly: true
+                    internal_team_id:
+                      type: integer
+                      description: Internal Group ID
+                    internal_class_id:
+                      type: integer
+                      description: Internal Class ID
+                      readOnly: true
+                    team_description:
+                      type: string
+                      description: Primary Group Name
+                      readOnly: true
+                    athletic_opponent:
+                      type: string
+                      description: Opponent
+                    game_type_id:
+                      type: integer
+                      description: Game Type
+                    game_type_description:
+                      type: string
+                      description: Game Type Description
+                      readOnly: true
+                    home_away_id:
+                      type: integer
+                      description: Home/Away
+                    home_away_description:
+                      type: string
+                      description: Home/Away Description
+                      readOnly: true
+                    out_of_conference:
+                      type: boolean
+                      description: Out Of Conference
+                    make_up:
+                      type: boolean
+                      description: Make-Up
+                    destination_organization:
+                      type: string
+                      description: 'Destination Organization
+
+
+                        The external Organization where this event will be located.  For athletic events, should only be specified if different from the Opponent field.'
+                      readOnly: true
+                    destination_organization_id:
+                      type: integer
+                      description: 'Destination Organization ID
+
+
+                        The external Organization where this event will be located.  For athletic events, should only be specified if different from the Opponent field.'
+                    location:
+                      type: string
+                      description: 'Internal Location Resource Description
+
+
+                        The description of the internal resource for this event.'
+                      readOnly: true
+                    depart_from:
+                      type: string
+                      description: Depart From
+                      maxLength: 50
+                    class_departure_time:
+                      type: string
+                      description: Class Departure Time
+                      maxLength: 8
+                    campus_departure_time:
+                      type: string
+                      description: Campus Departure Time
+                      maxLength: 8
+                    transportation_id:
+                      type: integer
+                      description: Transportation
+                    transportation_description:
+                      type: string
+                      description: Transportation Description
+                      readOnly: true
+                    transportation_resource:
+                      type: string
+                      description: Transportation Resource
+                      readOnly: true
+                    transportation_resource_id:
+                      type: integer
+                      description: Transportation Resource ID
+                    google_map:
+                      type: string
+                      description: Map
+                      readOnly: true
+                    google_directions_from_school:
+                      type: string
+                      description: Directions from School
+                      readOnly: true
+                    campus_id:
+                      type: integer
+                      description: Campus
+                    campus_description:
+                      type: string
+                      description: Campus Description
+                      readOnly: true
+                    event_status_id:
+                      type: integer
+                      description: Event Status
+                    event_status_description:
+                      type: string
+                      description: Event Status Description
+                      readOnly: true
+                    start_date:
+                      type: string
+                      format: date
+                      description: Start Date
+                    end_date:
+                      type: string
+                      description: End Date
+                      maxLength: 10
+                    start_time:
+                      type: string
+                      description: Start Time
+                      maxLength: 8
+                    end_time:
+                      type: string
+                      description: End Time
+                      maxLength: 8
+                    venue_departure_time:
+                      type: string
+                      description: Venue Departure Time
+                      maxLength: 8
+                    campus_return_time:
+                      type: string
+                      description: Campus Return Time
+                      maxLength: 8
+                    notes:
+                      type: string
+                      description: Notes
+                      maxLength: 1000
+                    game_outcome_id:
+                      type: integer
+                      description: Game Outcome
+                    game_outcome_description:
+                      type: string
+                      description: Game Outcome Description
+                      readOnly: true
+                    game_score_us:
+                      type: number
+                      description: Score - Us
+                    game_score_opponent:
+                      type: number
+                      description: Score - Opponent
+                    placement_id:
+                      type: integer
+                      description: Game Placement
+                    placement_description:
+                      type: string
+                      description: Game Placement Description
+                      readOnly: true
+                    overtime:
+                      type: boolean
+                      description: Overtime
+                    summary:
+                      type: string
+                      description: Summary
+                      maxLength: 1500
+                    update_date:
+                      type: string
+                      format: date
+                      description: Update Date
+                    public:
+                      type: boolean
+                      description: Display On Public Calendar
+                    series_template:
+                      type: boolean
+                      description: 'Series Master Event
+
+
+                        If selected, individual events will be created for each day that the event takes place'
+                    daily_attendance_status:
+                      type: integer
+                      description: 'Daily Attendance Status
+
+
+                        The daily attendance status that will be used for students who participate in this event. This value will be applied to daily attendance for all the students affected by this event. Leaving this value set as &quot;none specified&quot; will leave the daily attendance status as &quot;Present&quot; for all the students.'
+                    class_attendance_status:
+                      type: integer
+                      description: 'Class Attendance Status
+
+
+                        The class attendance status that will be used for students who participate in this event. This value will be applied to class attendance for all the classes affected by this event between Class Departure Time and Campus Return Time.'
+                    attendance_taken:
+                      type: integer
+                      description: Attendance Taken
+                    display_on_parent_calendar:
+                      type: boolean
+                      description: Display On Parent Calendar
+                    display_on_student_calendar:
+                      type: boolean
+                      description: Display On Student Calendar
+                    display_on_staff_faculty_calendar:
+                      type: boolean
+                      description: Display On Staff/Faculty Calendar
+                    display_on_alumni_calendar:
+                      type: boolean
+                      description: Display On Alumni Calendar
+                    display_on_group_members_calendar:
+                      type: boolean
+                      description: Display On Group Members Calendar
+                  required:
+                  - event_type_id
+                  - start_date
+              required:
+              - data
+      responses:
+        '201':
+          description: Created
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties: {}
+                    required:
+                    - id
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - events.athletics:create
+    get:
+      tags:
+      - 'Events: Athletics'
+      summary: 'List Events: Athletics'
+      description: 'Default criteria:
+
+
+        - `event_type_id` is in (17, 19, 18, 22, 21, 20)
+
+        - `public` equal to `true`
+
+        - `start_date_reference` greater than or equal to `{calendar_reference_date}`'
+      operationId: list_events_athletics
+      parameters:
+      - name: school_level
+        in: query
+        description: 'School Level
+
+
+          The school level associated with this event.
+
+
+
+
+          Within the context of parent/teacher conferences, this field is used in conjunction with the Grade Level field to determine who is eligible to sign up for a conference. Example: if School Level = Upper School and Grade Level = Grade 8, any parent of a student in Upper School OR Grade 8 is eligible to sign up for the conference slot.'
+        schema:
+          type: integer
+      - name: internal_class_id
+        in: query
+        description: Internal Class ID
+        schema:
+          type: integer
+      - name: campus
+        in: query
+        description: Campus
+        schema:
+          type: integer
+      - name: event_type
+        in: query
+        description: Event Type
+        schema:
+          type: integer
+      - name: internal_team_id
+        in: query
+        description: Internal Group ID
+        schema:
+          type: integer
+      - name: on_or_before_start_date
+        in: query
+        description: Start Date
+        schema:
+          type: string
+          format: date
+      - name: on_or_after_start_date
+        in: query
+        description: Start Date
+        schema:
+          type: string
+          format: date
+      - name: on_or_before_end_date
+        in: query
+        description: End Date
+        schema:
+          type: string
+          format: date
+          maxLength: 10
+      - name: on_or_after_end_date
+        in: query
+        description: End Date
+        schema:
+          type: string
+          format: date
+          maxLength: 10
+      - name: on_or_after_update_date
+        in: query
+        description: Update Date
+        schema:
+          type: string
+          format: date
+      - name: on_or_before_update_date
+        in: query
+        description: Update Date
+        schema:
+          type: string
+          format: date
+      - name: public
+        in: query
+        description: Display On Public Calendar
+        schema:
+          type: boolean
+      - name: is_series_template
+        in: query
+        description: 'Series Master Event
+
+
+          If selected, individual events will be created for each day that the event takes place'
+        schema:
+          type: boolean
+      - name: attendance_taken
+        in: query
+        description: Attendance Taken
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        event_type_id:
+                          type: integer
+                          description: Event Type
+                        event_type_description:
+                          type: string
+                          description: Event Type Description
+                          readOnly: true
+                        description:
+                          type: string
+                          description: Description
+                          maxLength: 200
+                        school_level_id:
+                          type: integer
+                          description: 'School Level
+
+
+                            The school level associated with this event.
+
+
+
+
+                            Within the context of parent/teacher conferences, this field is used in conjunction with the Grade Level field to determine who is eligible to sign up for a conference. Example: if School Level = Upper School and Grade Level = Grade 8, any parent of a student in Upper School OR Grade 8 is eligible to sign up for the conference slot.'
+                        school_level_description:
+                          type: string
+                          description: School Level Description
+                          readOnly: true
+                        internal_team_id:
+                          type: integer
+                          description: Internal Group ID
+                        internal_class_id:
+                          type: integer
+                          description: Internal Class ID
+                          readOnly: true
+                        team_description:
+                          type: string
+                          description: Primary Group Name
+                          readOnly: true
+                        athletic_opponent:
+                          type: string
+                          description: Opponent
+                        game_type_id:
+                          type: integer
+                          description: Game Type
+                        game_type_description:
+                          type: string
+                          description: Game Type Description
+                          readOnly: true
+                        home_away_id:
+                          type: integer
+                          description: Home/Away
+                        home_away_description:
+                          type: string
+                          description: Home/Away Description
+                          readOnly: true
+                        out_of_conference:
+                          type: boolean
+                          description: Out Of Conference
+                        make_up:
+                          type: boolean
+                          description: Make-Up
+                        destination_organization:
+                          type: string
+                          description: 'Destination Organization
+
+
+                            The external Organization where this event will be located.  For athletic events, should only be specified if different from the Opponent field.'
+                          readOnly: true
+                        destination_organization_id:
+                          type: integer
+                          description: 'Destination Organization ID
+
+
+                            The external Organization where this event will be located.  For athletic events, should only be specified if different from the Opponent field.'
+                        location:
+                          type: string
+                          description: 'Internal Location Resource Description
+
+
+                            The description of the internal resource for this event.'
+                          readOnly: true
+                        depart_from:
+                          type: string
+                          description: Depart From
+                          maxLength: 50
+                        class_departure_time:
+                          type: string
+                          description: Class Departure Time
+                          maxLength: 8
+                        campus_departure_time:
+                          type: string
+                          description: Campus Departure Time
+                          maxLength: 8
+                        transportation_id:
+                          type: integer
+                          description: Transportation
+                        transportation_description:
+                          type: string
+                          description: Transportation Description
+                          readOnly: true
+                        transportation_resource:
+                          type: string
+                          description: Transportation Resource
+                          readOnly: true
+                        transportation_resource_id:
+                          type: integer
+                          description: Transportation Resource ID
+                        google_map:
+                          type: string
+                          description: Map
+                          readOnly: true
+                        google_directions_from_school:
+                          type: string
+                          description: Directions from School
+                          readOnly: true
+                        campus_id:
+                          type: integer
+                          description: Campus
+                        campus_description:
+                          type: string
+                          description: Campus Description
+                          readOnly: true
+                        event_status_id:
+                          type: integer
+                          description: Event Status
+                        event_status_description:
+                          type: string
+                          description: Event Status Description
+                          readOnly: true
+                        start_date:
+                          type: string
+                          format: date
+                          description: Start Date
+                        end_date:
+                          type: string
+                          description: End Date
+                          maxLength: 10
+                        start_time:
+                          type: string
+                          description: Start Time
+                          maxLength: 8
+                        end_time:
+                          type: string
+                          description: End Time
+                          maxLength: 8
+                        venue_departure_time:
+                          type: string
+                          description: Venue Departure Time
+                          maxLength: 8
+                        campus_return_time:
+                          type: string
+                          description: Campus Return Time
+                          maxLength: 8
+                        notes:
+                          type: string
+                          description: Notes
+                          maxLength: 1000
+                        game_outcome_id:
+                          type: integer
+                          description: Game Outcome
+                        game_outcome_description:
+                          type: string
+                          description: Game Outcome Description
+                          readOnly: true
+                        game_score_us:
+                          type: number
+                          description: Score - Us
+                        game_score_opponent:
+                          type: number
+                          description: Score - Opponent
+                        placement_id:
+                          type: integer
+                          description: Game Placement
+                        placement_description:
+                          type: string
+                          description: Game Placement Description
+                          readOnly: true
+                        overtime:
+                          type: boolean
+                          description: Overtime
+                        summary:
+                          type: string
+                          description: Summary
+                          maxLength: 1500
+                        update_date:
+                          type: string
+                          format: date
+                          description: Update Date
+                        public:
+                          type: boolean
+                          description: Display On Public Calendar
+                        series_template:
+                          type: boolean
+                          description: 'Series Master Event
+
+
+                            If selected, individual events will be created for each day that the event takes place'
+                        daily_attendance_status:
+                          type: integer
+                          description: 'Daily Attendance Status
+
+
+                            The daily attendance status that will be used for students who participate in this event. This value will be applied to daily attendance for all the students affected by this event. Leaving this value set as &quot;none specified&quot; will leave the daily attendance status as &quot;Present&quot; for all the students.'
+                        class_attendance_status:
+                          type: integer
+                          description: 'Class Attendance Status
+
+
+                            The class attendance status that will be used for students who participate in this event. This value will be applied to class attendance for all the classes affected by this event between Class Departure Time and Campus Return Time.'
+                        attendance_taken:
+                          type: integer
+                          description: Attendance Taken
+                        display_on_parent_calendar:
+                          type: boolean
+                          description: Display On Parent Calendar
+                        display_on_student_calendar:
+                          type: boolean
+                          description: Display On Student Calendar
+                        display_on_staff_faculty_calendar:
+                          type: boolean
+                          description: Display On Staff/Faculty Calendar
+                        display_on_alumni_calendar:
+                          type: boolean
+                          description: Display On Alumni Calendar
+                        display_on_group_members_calendar:
+                          type: boolean
+                          description: Display On Group Members Calendar
+                      required:
+                      - id
+                      - event_type_id
+                      - event_type_description
+                      - description
+                      - school_level_id
+                      - school_level_description
+                      - internal_team_id
+                      - internal_class_id
+                      - team_description
+                      - athletic_opponent
+                      - game_type_id
+                      - game_type_description
+                      - home_away_id
+                      - home_away_description
+                      - out_of_conference
+                      - make_up
+                      - destination_organization
+                      - destination_organization_id
+                      - location
+                      - depart_from
+                      - class_departure_time
+                      - campus_departure_time
+                      - transportation_id
+                      - transportation_description
+                      - transportation_resource
+                      - transportation_resource_id
+                      - google_map
+                      - google_directions_from_school
+                      - campus_id
+                      - campus_description
+                      - event_status_id
+                      - event_status_description
+                      - start_date
+                      - end_date
+                      - start_time
+                      - end_time
+                      - venue_departure_time
+                      - campus_return_time
+                      - notes
+                      - game_outcome_id
+                      - game_outcome_description
+                      - game_score_us
+                      - game_score_opponent
+                      - placement_id
+                      - placement_description
+                      - overtime
+                      - summary
+                      - update_date
+                      - public
+                      - series_template
+                      - daily_attendance_status
+                      - class_attendance_status
+                      - attendance_taken
+                      - display_on_parent_calendar
+                      - display_on_student_calendar
+                      - display_on_staff_faculty_calendar
+                      - display_on_alumni_calendar
+                      - display_on_group_members_calendar
+                  value_lists:
+                    type: array
+                    description: Present only with header `X-API-Value-Lists = include`
+                    readOnly: true
+                    items:
+                      type: object
+                      properties:
+                        fields:
+                          type: array
+                          description: An array of field names from `data` that this value list goes with
+                          items:
+                            type: string
+                            enum:
+                            - event_type_id
+                            - school_level_id
+                            - game_type_id
+                            - home_away_id
+                            - transportation_id
+                            - campus_id
+                            - event_status_id
+                            - game_outcome_id
+                            - placement_id
+                            - event_type
+                            - daily_attendance_status
+                            - class_attendance_status
+                            - attendance_taken
+                        items:
+                          type: array
+                          description: An array of value list items whose `id` field matches the value in the response data
+                          items:
+                            type: object
+                            properties:
+                              description:
+                                type: string
+                              category:
+                                type: integer
+                              sort_key:
+                                type: integer
+                              obsolete:
+                                type: boolean
+                            required:
+                            - id
+                            - description
+                            - sort_key
+                        categories:
+                          type: array
+                          description: An array of "category" objects, which allow you to partition the value list items according to their category field
+                          items:
+                            type: object
+                            properties:
+                              description:
+                                type: string
+                              sort_key:
+                                type: integer
+                            required:
+                            - id
+                            - description
+                            - sort_key
+                      required:
+                      - fields
+                      - items
+                      - categories
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - events.athletics:list
+  /events/athletics/{event_id}:
+    get:
+      tags:
+      - 'Events: Athletics'
+      summary: 'Read Events: Athletics'
+      description: 'Default criteria:
+
+
+        - `event_type_id` is in (17, 19, 18, 22, 21, 20)'
+      operationId: read_events_athletics
+      parameters:
+      - name: event_id
+        in: path
+        description: Event ID
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      event_type_id:
+                        type: integer
+                        description: Event Type
+                      event_type_description:
+                        type: string
+                        description: Event Type Description
+                        readOnly: true
+                      description:
+                        type: string
+                        description: Description
+                        maxLength: 200
+                      school_level_id:
+                        type: integer
+                        description: 'School Level
+
+
+                          The school level associated with this event.
+
+
+
+
+                          Within the context of parent/teacher conferences, this field is used in conjunction with the Grade Level field to determine who is eligible to sign up for a conference. Example: if School Level = Upper School and Grade Level = Grade 8, any parent of a student in Upper School OR Grade 8 is eligible to sign up for the conference slot.'
+                      school_level_description:
+                        type: string
+                        description: School Level Description
+                        readOnly: true
+                      internal_team_id:
+                        type: integer
+                        description: Internal Group ID
+                      internal_class_id:
+                        type: integer
+                        description: Internal Class ID
+                        readOnly: true
+                      team_description:
+                        type: string
+                        description: Primary Group Name
+                        readOnly: true
+                      athletic_opponent:
+                        type: string
+                        description: Opponent
+                      game_type_id:
+                        type: integer
+                        description: Game Type
+                      game_type_description:
+                        type: string
+                        description: Game Type Description
+                        readOnly: true
+                      home_away_id:
+                        type: integer
+                        description: Home/Away
+                      home_away_description:
+                        type: string
+                        description: Home/Away Description
+                        readOnly: true
+                      out_of_conference:
+                        type: boolean
+                        description: Out Of Conference
+                      make_up:
+                        type: boolean
+                        description: Make-Up
+                      destination_organization:
+                        type: string
+                        description: 'Destination Organization
+
+
+                          The external Organization where this event will be located.  For athletic events, should only be specified if different from the Opponent field.'
+                        readOnly: true
+                      destination_organization_id:
+                        type: integer
+                        description: 'Destination Organization ID
+
+
+                          The external Organization where this event will be located.  For athletic events, should only be specified if different from the Opponent field.'
+                      location:
+                        type: string
+                        description: 'Internal Location Resource Description
+
+
+                          The description of the internal resource for this event.'
+                        readOnly: true
+                      depart_from:
+                        type: string
+                        description: Depart From
+                        maxLength: 50
+                      class_departure_time:
+                        type: string
+                        description: Class Departure Time
+                        maxLength: 8
+                      campus_departure_time:
+                        type: string
+                        description: Campus Departure Time
+                        maxLength: 8
+                      transportation_id:
+                        type: integer
+                        description: Transportation
+                      transportation_description:
+                        type: string
+                        description: Transportation Description
+                        readOnly: true
+                      transportation_resource:
+                        type: string
+                        description: Transportation Resource
+                        readOnly: true
+                      transportation_resource_id:
+                        type: integer
+                        description: Transportation Resource ID
+                      google_map:
+                        type: string
+                        description: Map
+                        readOnly: true
+                      google_directions_from_school:
+                        type: string
+                        description: Directions from School
+                        readOnly: true
+                      campus_id:
+                        type: integer
+                        description: Campus
+                      campus_description:
+                        type: string
+                        description: Campus Description
+                        readOnly: true
+                      event_status_id:
+                        type: integer
+                        description: Event Status
+                      event_status_description:
+                        type: string
+                        description: Event Status Description
+                        readOnly: true
+                      start_date:
+                        type: string
+                        format: date
+                        description: Start Date
+                      end_date:
+                        type: string
+                        description: End Date
+                        maxLength: 10
+                      start_time:
+                        type: string
+                        description: Start Time
+                        maxLength: 8
+                      end_time:
+                        type: string
+                        description: End Time
+                        maxLength: 8
+                      venue_departure_time:
+                        type: string
+                        description: Venue Departure Time
+                        maxLength: 8
+                      campus_return_time:
+                        type: string
+                        description: Campus Return Time
+                        maxLength: 8
+                      notes:
+                        type: string
+                        description: Notes
+                        maxLength: 1000
+                      game_outcome_id:
+                        type: integer
+                        description: Game Outcome
+                      game_outcome_description:
+                        type: string
+                        description: Game Outcome Description
+                        readOnly: true
+                      game_score_us:
+                        type: number
+                        description: Score - Us
+                      game_score_opponent:
+                        type: number
+                        description: Score - Opponent
+                      placement_id:
+                        type: integer
+                        description: Game Placement
+                      placement_description:
+                        type: string
+                        description: Game Placement Description
+                        readOnly: true
+                      overtime:
+                        type: boolean
+                        description: Overtime
+                      summary:
+                        type: string
+                        description: Summary
+                        maxLength: 1500
+                      update_date:
+                        type: string
+                        format: date
+                        description: Update Date
+                      public:
+                        type: boolean
+                        description: Display On Public Calendar
+                      series_template:
+                        type: boolean
+                        description: 'Series Master Event
+
+
+                          If selected, individual events will be created for each day that the event takes place'
+                      daily_attendance_status:
+                        type: integer
+                        description: 'Daily Attendance Status
+
+
+                          The daily attendance status that will be used for students who participate in this event. This value will be applied to daily attendance for all the students affected by this event. Leaving this value set as &quot;none specified&quot; will leave the daily attendance status as &quot;Present&quot; for all the students.'
+                      class_attendance_status:
+                        type: integer
+                        description: 'Class Attendance Status
+
+
+                          The class attendance status that will be used for students who participate in this event. This value will be applied to class attendance for all the classes affected by this event between Class Departure Time and Campus Return Time.'
+                      attendance_taken:
+                        type: integer
+                        description: Attendance Taken
+                      display_on_parent_calendar:
+                        type: boolean
+                        description: Display On Parent Calendar
+                      display_on_student_calendar:
+                        type: boolean
+                        description: Display On Student Calendar
+                      display_on_staff_faculty_calendar:
+                        type: boolean
+                        description: Display On Staff/Faculty Calendar
+                      display_on_alumni_calendar:
+                        type: boolean
+                        description: Display On Alumni Calendar
+                      display_on_group_members_calendar:
+                        type: boolean
+                        description: Display On Group Members Calendar
+                    required:
+                    - id
+                    - event_type_id
+                    - event_type_description
+                    - description
+                    - school_level_id
+                    - school_level_description
+                    - internal_team_id
+                    - internal_class_id
+                    - team_description
+                    - athletic_opponent
+                    - game_type_id
+                    - game_type_description
+                    - home_away_id
+                    - home_away_description
+                    - out_of_conference
+                    - make_up
+                    - destination_organization
+                    - destination_organization_id
+                    - location
+                    - depart_from
+                    - class_departure_time
+                    - campus_departure_time
+                    - transportation_id
+                    - transportation_description
+                    - transportation_resource
+                    - transportation_resource_id
+                    - google_map
+                    - google_directions_from_school
+                    - campus_id
+                    - campus_description
+                    - event_status_id
+                    - event_status_description
+                    - start_date
+                    - end_date
+                    - start_time
+                    - end_time
+                    - venue_departure_time
+                    - campus_return_time
+                    - notes
+                    - game_outcome_id
+                    - game_outcome_description
+                    - game_score_us
+                    - game_score_opponent
+                    - placement_id
+                    - placement_description
+                    - overtime
+                    - summary
+                    - update_date
+                    - public
+                    - series_template
+                    - daily_attendance_status
+                    - class_attendance_status
+                    - attendance_taken
+                    - display_on_parent_calendar
+                    - display_on_student_calendar
+                    - display_on_staff_faculty_calendar
+                    - display_on_alumni_calendar
+                    - display_on_group_members_calendar
+                  value_lists:
+                    type: array
+                    description: Present only with header `X-API-Value-Lists = include`
+                    readOnly: true
+                    items:
+                      type: object
+                      properties:
+                        fields:
+                          type: array
+                          description: An array of field names from `data` that this value list goes with
+                          items:
+                            type: string
+                            enum:
+                            - event_type_id
+                            - school_level_id
+                            - game_type_id
+                            - home_away_id
+                            - transportation_id
+                            - campus_id
+                            - event_status_id
+                            - game_outcome_id
+                            - placement_id
+                            - daily_attendance_status
+                            - class_attendance_status
+                            - attendance_taken
+                        items:
+                          type: array
+                          description: An array of value list items whose `id` field matches the value in the response data
+                          items:
+                            type: object
+                            properties:
+                              description:
+                                type: string
+                              category:
+                                type: integer
+                              sort_key:
+                                type: integer
+                              obsolete:
+                                type: boolean
+                            required:
+                            - id
+                            - description
+                            - sort_key
+                        categories:
+                          type: array
+                          description: An array of "category" objects, which allow you to partition the value list items according to their category field
+                          items:
+                            type: object
+                            properties:
+                              description:
+                                type: string
+                              sort_key:
+                                type: integer
+                            required:
+                            - id
+                            - description
+                            - sort_key
+                      required:
+                      - fields
+                      - items
+                      - categories
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - events.athletics:read
+    patch:
+      tags:
+      - 'Events: Athletics'
+      summary: 'Update Events: Athletics'
+      description: 'Default criteria:
+
+
+        - `event_type_id` is in (17, 19, 18, 22, 21, 20)'
+      operationId: update_events_athletics
+      parameters:
+      - name: event_id
+        in: path
+        description: Event ID
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    event_type_id:
+                      type: integer
+                      description: Event Type
+                    event_type_description:
+                      type: string
+                      description: Event Type Description
+                      readOnly: true
+                    description:
+                      type: string
+                      description: Description
+                      maxLength: 200
+                    school_level_id:
+                      type: integer
+                      description: 'School Level
+
+
+                        The school level associated with this event.
+
+
+
+
+                        Within the context of parent/teacher conferences, this field is used in conjunction with the Grade Level field to determine who is eligible to sign up for a conference. Example: if School Level = Upper School and Grade Level = Grade 8, any parent of a student in Upper School OR Grade 8 is eligible to sign up for the conference slot.'
+                    school_level_description:
+                      type: string
+                      description: School Level Description
+                      readOnly: true
+                    internal_team_id:
+                      type: integer
+                      description: Internal Group ID
+                    internal_class_id:
+                      type: integer
+                      description: Internal Class ID
+                      readOnly: true
+                    team_description:
+                      type: string
+                      description: Primary Group Name
+                      readOnly: true
+                    athletic_opponent:
+                      type: string
+                      description: Opponent
+                    game_type_id:
+                      type: integer
+                      description: Game Type
+                    game_type_description:
+                      type: string
+                      description: Game Type Description
+                      readOnly: true
+                    home_away_id:
+                      type: integer
+                      description: Home/Away
+                    home_away_description:
+                      type: string
+                      description: Home/Away Description
+                      readOnly: true
+                    out_of_conference:
+                      type: boolean
+                      description: Out Of Conference
+                    make_up:
+                      type: boolean
+                      description: Make-Up
+                    destination_organization:
+                      type: string
+                      description: 'Destination Organization
+
+
+                        The external Organization where this event will be located.  For athletic events, should only be specified if different from the Opponent field.'
+                      readOnly: true
+                    destination_organization_id:
+                      type: integer
+                      description: 'Destination Organization ID
+
+
+                        The external Organization where this event will be located.  For athletic events, should only be specified if different from the Opponent field.'
+                    location:
+                      type: string
+                      description: 'Internal Location Resource Description
+
+
+                        The description of the internal resource for this event.'
+                      readOnly: true
+                    depart_from:
+                      type: string
+                      description: Depart From
+                      maxLength: 50
+                    class_departure_time:
+                      type: string
+                      description: Class Departure Time
+                      maxLength: 8
+                    campus_departure_time:
+                      type: string
+                      description: Campus Departure Time
+                      maxLength: 8
+                    transportation_id:
+                      type: integer
+                      description: Transportation
+                    transportation_description:
+                      type: string
+                      description: Transportation Description
+                      readOnly: true
+                    transportation_resource:
+                      type: string
+                      description: Transportation Resource
+                      readOnly: true
+                    transportation_resource_id:
+                      type: integer
+                      description: Transportation Resource ID
+                    google_map:
+                      type: string
+                      description: Map
+                      readOnly: true
+                    google_directions_from_school:
+                      type: string
+                      description: Directions from School
+                      readOnly: true
+                    campus_id:
+                      type: integer
+                      description: Campus
+                    campus_description:
+                      type: string
+                      description: Campus Description
+                      readOnly: true
+                    event_status_id:
+                      type: integer
+                      description: Event Status
+                    event_status_description:
+                      type: string
+                      description: Event Status Description
+                      readOnly: true
+                    start_date:
+                      type: string
+                      format: date
+                      description: Start Date
+                    end_date:
+                      type: string
+                      description: End Date
+                      maxLength: 10
+                    start_time:
+                      type: string
+                      description: Start Time
+                      maxLength: 8
+                    end_time:
+                      type: string
+                      description: End Time
+                      maxLength: 8
+                    venue_departure_time:
+                      type: string
+                      description: Venue Departure Time
+                      maxLength: 8
+                    campus_return_time:
+                      type: string
+                      description: Campus Return Time
+                      maxLength: 8
+                    notes:
+                      type: string
+                      description: Notes
+                      maxLength: 1000
+                    game_outcome_id:
+                      type: integer
+                      description: Game Outcome
+                    game_outcome_description:
+                      type: string
+                      description: Game Outcome Description
+                      readOnly: true
+                    game_score_us:
+                      type: number
+                      description: Score - Us
+                    game_score_opponent:
+                      type: number
+                      description: Score - Opponent
+                    placement_id:
+                      type: integer
+                      description: Game Placement
+                    placement_description:
+                      type: string
+                      description: Game Placement Description
+                      readOnly: true
+                    overtime:
+                      type: boolean
+                      description: Overtime
+                    summary:
+                      type: string
+                      description: Summary
+                      maxLength: 1500
+                    update_date:
+                      type: string
+                      format: date
+                      description: Update Date
+                    public:
+                      type: boolean
+                      description: Display On Public Calendar
+                    series_template:
+                      type: boolean
+                      description: 'Series Master Event
+
+
+                        If selected, individual events will be created for each day that the event takes place'
+                    daily_attendance_status:
+                      type: integer
+                      description: 'Daily Attendance Status
+
+
+                        The daily attendance status that will be used for students who participate in this event. This value will be applied to daily attendance for all the students affected by this event. Leaving this value set as &quot;none specified&quot; will leave the daily attendance status as &quot;Present&quot; for all the students.'
+                    class_attendance_status:
+                      type: integer
+                      description: 'Class Attendance Status
+
+
+                        The class attendance status that will be used for students who participate in this event. This value will be applied to class attendance for all the classes affected by this event between Class Departure Time and Campus Return Time.'
+                    attendance_taken:
+                      type: integer
+                      description: Attendance Taken
+                    display_on_parent_calendar:
+                      type: boolean
+                      description: Display On Parent Calendar
+                    display_on_student_calendar:
+                      type: boolean
+                      description: Display On Student Calendar
+                    display_on_staff_faculty_calendar:
+                      type: boolean
+                      description: Display On Staff/Faculty Calendar
+                    display_on_alumni_calendar:
+                      type: boolean
+                      description: Display On Alumni Calendar
+                    display_on_group_members_calendar:
+                      type: boolean
+                      description: Display On Group Members Calendar
+              required:
+              - data
+      responses:
+        '204':
+          description: No Content
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - events.athletics:update
   /external_user_accounts:
     get:
       tags:
@@ -88178,20 +88003,19 @@ paths:
   /admissions/candidate_files:
     get:
       tags:
-      - Admission Candidate Files
-      summary: List Admission Candidate Files
-      description: "Files on admission candidates' records, in file classifications the school marks \"Include In Admission Review\". This is the set of files staff see in admission review, including files families upload through the Admission Portal checklist. Staff role restrictions on those classifications don't apply here: the school shares them by granting this endpoint's scopes.\n\n             Only original files on candidates are returned: people with an admission record. download_url is a link that expires after 1 hour, so download the file right after reading it, or read the file by id again for a new link. download_url is null until the file passes its virus scan.\n\n             year_applying_for is the year of the application the file belongs to. Use on_or_after_last_modified_date to fetch only new and changed files.\n\nDefault criteria:\n\n- `table_name` is in (Person_Admission_Checklist, Person_Admission, Application, Person)\n- `include_in_admission_review` equal to `true`\n\
-        - `file_fk` equal to 0\n- `id_not` not equal to 0\n- `is_candidate` is not `null`"
+      - 'Admission: Candidate Files'
+      summary: 'List Admission: Candidate Files'
+      description: "Files on admission candidates' records, in file classifications the school marks \"Include In Admission Review\". This is the set of files staff see in admission review, including files families upload through the Admission Portal checklist. Staff role restrictions on those classifications don't apply here: the school shares them by granting this endpoint's scopes.\r\n\r\nOnly original files on candidates are returned: people with an admission record. download_url is a link that expires after 1 hour, so download the file right after reading it, or read the file by id again for a new link. download_url is null until the file passes its virus scan.\r\n\r\nyear_applying_for is the year of the application the file belongs to. Use on_or_after_last_modified_date to fetch only new and changed files."
       operationId: list_admission_candidate_files
       parameters:
       - name: person_id
         in: query
-        description: Admission Candidate ID
+        description: Person ID
         schema:
           type: integer
       - name: year_applying_for
         in: query
-        description: Admission Candidate Year Applying For
+        description: Year Applying For
         schema:
           type: integer
       - name: classification_id
@@ -88232,37 +88056,45 @@ paths:
                       properties:
                         person_id:
                           type: integer
-                          description: Admission Candidate ID
+                          description: Person ID
                           readOnly: true
                         year_applying_for:
                           type: integer
-                          description: Admission Candidate Year Applying For
+                          description: Year Applying For
                           readOnly: true
                         classification_id:
                           type: integer
                           description: Classification ID
+                          readOnly: true
                         classification:
                           type: string
                           description: Classification
+                          readOnly: true
+                          maxLength: 500
                         description:
                           type: string
-                          description: Description (Text)
+                          description: Description
+                          readOnly: true
                           maxLength: 1000
                         file_name:
                           type: string
                           description: Name
+                          readOnly: true
                           maxLength: 1000
                         mime_type:
                           type: string
                           description: MIME Type
+                          readOnly: true
                           maxLength: 100
                         size:
                           type: integer
                           description: Size
+                          readOnly: true
                         date_published:
                           type: string
                           format: date
                           description: Date Published
+                          readOnly: true
                         last_modified_date:
                           type: string
                           format: date-time
@@ -88270,7 +88102,7 @@ paths:
                           readOnly: true
                         download_url:
                           type: string
-                          description: Admission Candidate File Download
+                          description: File Download
                           readOnly: true
                       required:
                       - id
@@ -88334,10 +88166,9 @@ paths:
   /admissions/candidate_files/{id}:
     get:
       tags:
-      - Admission Candidate Files
-      summary: Read Admission Candidate Files
-      description: "Files on admission candidates' records, in file classifications the school marks \"Include In Admission Review\". This is the set of files staff see in admission review, including files families upload through the Admission Portal checklist. Staff role restrictions on those classifications don't apply here: the school shares them by granting this endpoint's scopes.\n\n             Only original files on candidates are returned: people with an admission record. download_url is a link that expires after 1 hour, so download the file right after reading it, or read the file by id again for a new link. download_url is null until the file passes its virus scan.\n\n             year_applying_for is the year of the application the file belongs to. Use on_or_after_last_modified_date to fetch only new and changed files.\n\nDefault criteria:\n\n- `table_name` is in (Person_Admission_Checklist, Person_Admission, Application, Person)\n- `include_in_admission_review` equal to `true`\n\
-        - `file_fk` equal to 0\n- `id_not` not equal to 0\n- `is_candidate` is not `null`"
+      - 'Admission: Candidate Files'
+      summary: 'Read Admission: Candidate Files'
+      description: "Files on admission candidates' records, in file classifications the school marks \"Include In Admission Review\". This is the set of files staff see in admission review, including files families upload through the Admission Portal checklist. Staff role restrictions on those classifications don't apply here: the school shares them by granting this endpoint's scopes.\r\n\r\nOnly original files on candidates are returned: people with an admission record. download_url is a link that expires after 1 hour, so download the file right after reading it, or read the file by id again for a new link. download_url is null until the file passes its virus scan.\r\n\r\nyear_applying_for is the year of the application the file belongs to. Use on_or_after_last_modified_date to fetch only new and changed files."
       operationId: read_admission_candidate_files
       parameters:
       - name: id
@@ -88365,37 +88196,45 @@ paths:
                     properties:
                       person_id:
                         type: integer
-                        description: Admission Candidate ID
+                        description: Person ID
                         readOnly: true
                       year_applying_for:
                         type: integer
-                        description: Admission Candidate Year Applying For
+                        description: Year Applying For
                         readOnly: true
                       classification_id:
                         type: integer
                         description: Classification ID
+                        readOnly: true
                       classification:
                         type: string
                         description: Classification
+                        readOnly: true
+                        maxLength: 500
                       description:
                         type: string
-                        description: Description (Text)
+                        description: Description
+                        readOnly: true
                         maxLength: 1000
                       file_name:
                         type: string
                         description: Name
+                        readOnly: true
                         maxLength: 1000
                       mime_type:
                         type: string
                         description: MIME Type
+                        readOnly: true
                         maxLength: 100
                       size:
                         type: integer
                         description: Size
+                        readOnly: true
                       date_published:
                         type: string
                         format: date
                         description: Date Published
+                        readOnly: true
                       last_modified_date:
                         type: string
                         format: date-time
@@ -88403,7 +88242,7 @@ paths:
                         readOnly: true
                       download_url:
                         type: string
-                        description: Admission Candidate File Download
+                        description: File Download
                         readOnly: true
                     required:
                     - id
@@ -88464,6 +88303,231 @@ paths:
       security:
       - access_token:
         - admissions.candidate_files:read
+  /alumni/demographics/{id}:
+    get:
+      tags:
+      - 'Alumni: Demographics'
+      summary: 'Read Alumni: Demographics'
+      description: 'Default criteria:
+
+
+        - `role_restriction` is in (2, 3)
+
+        - `role` is in (2, 3)'
+      operationId: read_alumni_demographics
+      parameters:
+      - name: id
+        in: path
+        description: Person ID
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      household_id:
+                        type: integer
+                        description: Household ID
+                        readOnly: true
+                      name_prefix:
+                        type: string
+                        description: Description
+                        readOnly: true
+                      first_name:
+                        type: string
+                        description: First Name
+                        maxLength: 50
+                      middle_name:
+                        type: string
+                        description: Middle Name
+                        maxLength: 50
+                      last_name:
+                        type: string
+                        description: Last Name
+                        maxLength: 50
+                      maiden_name:
+                        type: string
+                        description: Maiden Name
+                        maxLength: 50
+                      name_suffix:
+                        type: string
+                        description: Description
+                        readOnly: true
+                      gender:
+                        type: integer
+                        description: Gender
+                      entry_date:
+                        type: string
+                        format: date
+                        description: 'Entry Date
+
+
+                          This is the original date on which the student started school. Should be the first day of the school year for new students, or a date during the school year for mid-year enrollees.'
+                      exit_date:
+                        type: string
+                        format: date
+                        description: 'Exit Date
+
+
+                          The last day the student was in school. Should be either the last day of the school year, or last day the student was in class.'
+                      graduation_year:
+                        type: integer
+                        description: Graduation Year
+                      years_enrolled:
+                        type: number
+                        description: 'Years Enrolled
+
+
+                          The number of years this student has been enrolled'
+                        readOnly: true
+                      first_year_enrolled:
+                        type: integer
+                        description: 'First Year Enrolled
+
+
+                          This is a calculated value, showing the first school year registered among the Enrollment History records showing  student&#39;s Enr History tab.'
+                        readOnly: true
+                      first_grade_enrolled_at:
+                        type: integer
+                        description: First Grade Enrolled At
+                        readOnly: true
+                      last_year_enrolled:
+                        type: integer
+                        description: 'Last Year Enrolled
+
+
+                          The school year on the most recent enrollment record that has either the EN: Newly Enrolled or the RE: Re-Enrolled status.'
+                        readOnly: true
+                      last_grade_enrolled_at:
+                        type: integer
+                        description: Last Grade Enrolled At
+                        readOnly: true
+                    required:
+                    - id
+                    - household_id
+                    - name_prefix
+                    - first_name
+                    - middle_name
+                    - last_name
+                    - maiden_name
+                    - name_suffix
+                    - gender
+                    - entry_date
+                    - exit_date
+                    - graduation_year
+                    - years_enrolled
+                    - first_year_enrolled
+                    - first_grade_enrolled_at
+                    - last_year_enrolled
+                    - last_grade_enrolled_at
+                  value_lists:
+                    type: array
+                    description: Present only with header `X-API-Value-Lists = include`
+                    readOnly: true
+                    items:
+                      type: object
+                      properties:
+                        fields:
+                          type: array
+                          description: An array of field names from `data` that this value list goes with
+                          items:
+                            type: string
+                            enum:
+                            - gender
+                            - first_year_enrolled
+                            - first_grade_enrolled_at
+                            - last_year_enrolled
+                            - last_grade_enrolled_at
+                            - role
+                        items:
+                          type: array
+                          description: An array of value list items whose `id` field matches the value in the response data
+                          items:
+                            type: object
+                            properties:
+                              description:
+                                type: string
+                              category:
+                                type: integer
+                              sort_key:
+                                type: integer
+                              obsolete:
+                                type: boolean
+                            required:
+                            - id
+                            - description
+                            - sort_key
+                        categories:
+                          type: array
+                          description: An array of "category" objects, which allow you to partition the value list items according to their category field
+                          items:
+                            type: object
+                            properties:
+                              description:
+                                type: string
+                              sort_key:
+                                type: integer
+                            required:
+                            - id
+                            - description
+                            - sort_key
+                      required:
+                      - fields
+                      - items
+                      - categories
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - alumni.demographics:read
 components:
   securitySchemes:
     access_token:
@@ -88555,8 +88619,6 @@ components:
             academics.subjects:list: 'List Academics: Subjects'
             academics.subjects:read: 'Read Academics: Subjects'
             academics.teacher_daily_schedules:list: 'List Academics: Teacher Daily Schedules'
-            admissions.candidate_files:list: List Admission Candidate Files
-            admissions.candidate_files:read: Read Admission Candidate Files
             admission.applicants.relationships:create: 'Create Admission: Applicant Relationships'
             admission.applicants.relationships:list: 'List Admission: Applicant Relationships'
             admission.applicants.relationships:read: 'Read Admission: Applicant Relationships'
@@ -88572,6 +88634,8 @@ components:
             admission.applications:list: 'List Admission: Applications'
             admission.applications:read: 'Read Admission: Applications'
             admission.applications:update: 'Update Admission: Applications'
+            admissions.candidate_files:list: 'List Admission: Candidate Files'
+            admissions.candidate_files:read: 'Read Admission: Candidate Files'
             admission.citizenships:create: 'Create Admission: Citizenships'
             admission.citizenships:list: 'List Admission: Citizenships'
             admission.citizenships:read: 'Read Admission: Citizenships'
