@@ -2,8 +2,8 @@
   "source": "https://api-docs.veracross.com",
   "workspace_slug": "veracross",
   "workspace_id": 8075,
-  "node_count": 624,
-  "fetched": 624,
+  "node_count": 625,
+  "fetched": 625,
   "errors": [],
   "articles": [
     {
@@ -135,6 +135,11 @@
       "path": "docs/changelogs/Authorization-API.recent.md",
       "title": "Authorization API - Recent Changelog",
       "source": "https://api-docs.veracross.com/api/v1/projects/cHJqOjQ3NTA5/nodes/5d3497c68e82c"
+    },
+    {
+      "path": "docs/concepts/glossary.md",
+      "title": "Glossary",
+      "source": "https://api-docs.veracross.com/api/v1/projects/cHJqOjQ3NTA5/nodes/c2f4e307be6bd"
     }
   ],
   "specs": [
@@ -174,5 +179,5 @@
       "paths": 7
     }
   ],
-  "generated_at": "2026-12-05T06:31:08Z"
+  "generated_at": "2026-12-12T06:37:11Z"
 }

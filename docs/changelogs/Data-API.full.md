@@ -2,6 +2,26 @@
 
 ## December 2026
 
+### 2026-12-11
+
+#### GET /staff_faculty
+
+|    | Description |
+|----|-------------|
+| <img src='https://assets.veracross.com/_documentation/api/icons/info.svg' alt='info' width='16' height='16' style='max-width: 16px; padding-top: 4px; pointer-events: none;'> | Response property `data.items.username` became read-only for the status `200` |
+
+#### GET /staff_faculty/{id}
+
+|    | Description |
+|----|-------------|
+| <img src='https://assets.veracross.com/_documentation/api/icons/info.svg' alt='info' width='16' height='16' style='max-width: 16px; padding-top: 4px; pointer-events: none;'> | Response property `data.username` became read-only for the status `200` |
+
+#### PATCH /staff_faculty/{id}
+
+|    | Description |
+|----|-------------|
+| <img src='https://assets.veracross.com/_documentation/api/icons/info.svg' alt='info' width='16' height='16' style='max-width: 16px; padding-top: 4px; pointer-events: none;'> | Request property `data.username` became read-only |
+
 ### 2026-12-04
 
 #### GET /admissions/candidate_files

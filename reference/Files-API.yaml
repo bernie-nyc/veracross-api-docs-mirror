@@ -469,7 +469,7 @@ paths:
                       properties:
                         fields:
                           type: array
-                          description: An array of field names from `data` that this value list goes with
+                          description: An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`)
                           items:
                             type: string
                             enum:
@@ -551,176 +551,6 @@ paths:
       security:
       - access_token:
         - files:applicant_file:list
-  /applicant_file/{id}:
-    get:
-      tags:
-      - 'Admissions: Applicant Files'
-      summary: 'Read Admissions: Applicant Files'
-      description: 'Default criteria:
-
-
-        - `classification` equal to Applicant File
-
-        - `role` is in (72, 6, 9, 5, 8)'
-      operationId: read_admissions_applicant_files
-      parameters:
-      - name: id
-        in: path
-        description: File ID
-        required: true
-        schema:
-          type: integer
-      responses:
-        '200':
-          description: OK
-          headers:
-            X-API-Revision:
-              description: API Revision
-              schema:
-                type: string
-              required: true
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: object
-                    properties:
-                      person_id:
-                        type: integer
-                        description: Person ID
-                      status:
-                        type: integer
-                        description: API Upload Status
-                      error:
-                        type: string
-                        description: API Upload Error
-                      description:
-                        type: string
-                        description: Description (Text)
-                        maxLength: 1000
-                      classification:
-                        type: string
-                        description: Classification
-                      year_applying_for:
-                        type: integer
-                        description: 'Year Applying For
-
-
-                          Person Year Applying For'
-                      school_year:
-                        type: integer
-                        description: School Year
-                      notes:
-                        type: string
-                        description: Notes
-                      download_url:
-                        type: string
-                        description: Applicant File Download
-                        readOnly: true
-                    required:
-                    - id
-                    - person_id
-                    - status
-                    - error
-                    - description
-                    - classification
-                    - year_applying_for
-                    - school_year
-                    - notes
-                    - download_url
-                  value_lists:
-                    type: array
-                    description: Present only with header `X-API-Value-Lists = include`
-                    readOnly: true
-                    items:
-                      type: object
-                      properties:
-                        fields:
-                          type: array
-                          description: An array of field names from `data` that this value list goes with
-                          items:
-                            type: string
-                            enum:
-                            - status
-                            - year_applying_for
-                            - school_year
-                        items:
-                          type: array
-                          description: An array of value list items whose `id` field matches the value in the response data
-                          items:
-                            type: object
-                            properties:
-                              description:
-                                type: string
-                              category:
-                                type: integer
-                              sort_key:
-                                type: integer
-                              obsolete:
-                                type: boolean
-                            required:
-                            - id
-                            - description
-                            - sort_key
-                        categories:
-                          type: array
-                          description: An array of "category" objects, which allow you to partition the value list items according to their category field
-                          items:
-                            type: object
-                            properties:
-                              description:
-                                type: string
-                              sort_key:
-                                type: integer
-                            required:
-                            - id
-                            - description
-                            - sort_key
-                      required:
-                      - fields
-                      - items
-                      - categories
-                required:
-                - data
-        4XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-        5XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-      security:
-      - access_token:
-        - files:applicant_file:read
   /ap_invoices/{invoice_id}/files/{id}:
     delete:
       tags:
@@ -905,161 +735,6 @@ paths:
       security:
       - access_token:
         - files:ap_invoices.files:read
-  /person_photo/{id}:
-    get:
-      tags:
-      - Person Photo
-      summary: Read Person Photo
-      description: 'Default criteria:
-
-
-        - `Classification` equal to Person Photo'
-      operationId: read_person_photo
-      parameters:
-      - name: id
-        in: path
-        description: File ID
-        required: true
-        schema:
-          type: integer
-      responses:
-        '200':
-          description: OK
-          headers:
-            X-API-Revision:
-              description: API Revision
-              schema:
-                type: string
-              required: true
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: object
-                    properties:
-                      person_id:
-                        type: integer
-                        description: Person ID
-                      status:
-                        type: integer
-                        description: API Upload Status
-                      error:
-                        type: string
-                        description: API Upload Error
-                      download_url:
-                        type: string
-                        description: 'Person Photo URL/W Expiration
-
-
-                          This URL is private and expires 24 hours after the API request is completed.'
-                        readOnly: true
-                      notes:
-                        type: string
-                        description: Notes
-                      last_modified_date:
-                        type: string
-                        format: date-time
-                        description: Last Modified Date
-                        readOnly: true
-                    required:
-                    - id
-                    - person_id
-                    - status
-                    - error
-                    - download_url
-                    - notes
-                    - last_modified_date
-                  value_lists:
-                    type: array
-                    description: Present only with header `X-API-Value-Lists = include`
-                    readOnly: true
-                    items:
-                      type: object
-                      properties:
-                        fields:
-                          type: array
-                          description: An array of field names from `data` that this value list goes with
-                          items:
-                            type: string
-                            enum:
-                            - status
-                        items:
-                          type: array
-                          description: An array of value list items whose `id` field matches the value in the response data
-                          items:
-                            type: object
-                            properties:
-                              description:
-                                type: string
-                              category:
-                                type: integer
-                              sort_key:
-                                type: integer
-                              obsolete:
-                                type: boolean
-                            required:
-                            - id
-                            - description
-                            - sort_key
-                        categories:
-                          type: array
-                          description: An array of "category" objects, which allow you to partition the value list items according to their category field
-                          items:
-                            type: object
-                            properties:
-                              description:
-                                type: string
-                              sort_key:
-                                type: integer
-                            required:
-                            - id
-                            - description
-                            - sort_key
-                      required:
-                      - fields
-                      - items
-                      - categories
-                required:
-                - data
-        4XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-        5XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-      security:
-      - access_token:
-        - files:person_photo:read
   /person_photo:
     post:
       tags:
@@ -1159,6 +834,331 @@ paths:
       security:
       - access_token:
         - files:person_photo:create
+  /applicant_file/{id}:
+    get:
+      tags:
+      - 'Admissions: Applicant Files'
+      summary: 'Read Admissions: Applicant Files'
+      description: 'Default criteria:
+
+
+        - `classification` equal to Applicant File
+
+        - `role` is in (72, 6, 9, 5, 8)'
+      operationId: read_admissions_applicant_files
+      parameters:
+      - name: id
+        in: path
+        description: File ID
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      person_id:
+                        type: integer
+                        description: Person ID
+                      status:
+                        type: integer
+                        description: API Upload Status
+                      error:
+                        type: string
+                        description: API Upload Error
+                      description:
+                        type: string
+                        description: Description (Text)
+                        maxLength: 1000
+                      classification:
+                        type: string
+                        description: Classification
+                      year_applying_for:
+                        type: integer
+                        description: 'Year Applying For
+
+
+                          Person Year Applying For'
+                      school_year:
+                        type: integer
+                        description: School Year
+                      notes:
+                        type: string
+                        description: Notes
+                      download_url:
+                        type: string
+                        description: Applicant File Download
+                        readOnly: true
+                    required:
+                    - id
+                    - person_id
+                    - status
+                    - error
+                    - description
+                    - classification
+                    - year_applying_for
+                    - school_year
+                    - notes
+                    - download_url
+                  value_lists:
+                    type: array
+                    description: Present only with header `X-API-Value-Lists = include`
+                    readOnly: true
+                    items:
+                      type: object
+                      properties:
+                        fields:
+                          type: array
+                          description: An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`)
+                          items:
+                            type: string
+                            enum:
+                            - status
+                            - year_applying_for
+                            - school_year
+                        items:
+                          type: array
+                          description: An array of value list items whose `id` field matches the value in the response data
+                          items:
+                            type: object
+                            properties:
+                              description:
+                                type: string
+                              category:
+                                type: integer
+                              sort_key:
+                                type: integer
+                              obsolete:
+                                type: boolean
+                            required:
+                            - id
+                            - description
+                            - sort_key
+                        categories:
+                          type: array
+                          description: An array of "category" objects, which allow you to partition the value list items according to their category field
+                          items:
+                            type: object
+                            properties:
+                              description:
+                                type: string
+                              sort_key:
+                                type: integer
+                            required:
+                            - id
+                            - description
+                            - sort_key
+                      required:
+                      - fields
+                      - items
+                      - categories
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - files:applicant_file:read
+  /person_photo/{id}:
+    get:
+      tags:
+      - Person Photo
+      summary: Read Person Photo
+      description: 'Default criteria:
+
+
+        - `Classification` equal to Person Photo'
+      operationId: read_person_photo
+      parameters:
+      - name: id
+        in: path
+        description: File ID
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      person_id:
+                        type: integer
+                        description: Person ID
+                      status:
+                        type: integer
+                        description: API Upload Status
+                      error:
+                        type: string
+                        description: API Upload Error
+                      download_url:
+                        type: string
+                        description: 'Person Photo URL/W Expiration
+
+
+                          This URL is private and expires 24 hours after the API request is completed.'
+                        readOnly: true
+                      notes:
+                        type: string
+                        description: Notes
+                      last_modified_date:
+                        type: string
+                        format: date-time
+                        description: Last Modified Date
+                        readOnly: true
+                    required:
+                    - id
+                    - person_id
+                    - status
+                    - error
+                    - download_url
+                    - notes
+                    - last_modified_date
+                  value_lists:
+                    type: array
+                    description: Present only with header `X-API-Value-Lists = include`
+                    readOnly: true
+                    items:
+                      type: object
+                      properties:
+                        fields:
+                          type: array
+                          description: An array of field paths that this value list goes with. Each is relative to a `data` record, with `.` between levels, including into each record of an array (eg `items.status` is the `status` of every record in `items`)
+                          items:
+                            type: string
+                            enum:
+                            - status
+                        items:
+                          type: array
+                          description: An array of value list items whose `id` field matches the value in the response data
+                          items:
+                            type: object
+                            properties:
+                              description:
+                                type: string
+                              category:
+                                type: integer
+                              sort_key:
+                                type: integer
+                              obsolete:
+                                type: boolean
+                            required:
+                            - id
+                            - description
+                            - sort_key
+                        categories:
+                          type: array
+                          description: An array of "category" objects, which allow you to partition the value list items according to their category field
+                          items:
+                            type: object
+                            properties:
+                              description:
+                                type: string
+                              sort_key:
+                                type: integer
+                            required:
+                            - id
+                            - description
+                            - sort_key
+                      required:
+                      - fields
+                      - items
+                      - categories
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - files:person_photo:read
 components:
   securitySchemes:
     access_token:
