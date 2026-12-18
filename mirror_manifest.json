@@ -3,8 +3,14 @@
   "workspace_slug": "veracross",
   "workspace_id": 8075,
   "node_count": 625,
-  "fetched": 625,
-  "errors": [],
+  "fetched": 624,
+  "errors": [
+    [
+      "81459404c7e20",
+      "/reference/Data-API.yaml/paths/~1academics~1rubric_scale_levels~1{id}/get",
+      "<HTTPError 404: 'Not Found'>"
+    ]
+  ],
   "articles": [
     {
       "path": "docs/errors.md",
@@ -159,8 +165,8 @@
     },
     {
       "path": "reference/Data-API.yaml",
-      "operations": 488,
-      "missing_ops": 0,
+      "operations": 487,
+      "missing_ops": 1,
       "models": 2,
       "paths": 328
     },
@@ -179,5 +185,5 @@
       "paths": 7
     }
   ],
-  "generated_at": "2026-12-12T06:37:11Z"
+  "generated_at": "2026-12-18T06:28:56Z"
 }

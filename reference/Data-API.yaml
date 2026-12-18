@@ -5481,216 +5481,6 @@ paths:
       security:
       - access_token:
         - academics.rubric_scale_levels:list
-  /academics/rubric_scale_levels/{id}:
-    get:
-      tags:
-      - 'Academics: Rubric Scales - Levels'
-      summary: 'Read Academics: Rubric Scales - Levels'
-      description: 'Default criteria:
-
-
-        - `id` not equal to 0'
-      operationId: read_academics_rubric_scales_levels
-      parameters:
-      - name: id
-        in: path
-        description: ID
-        required: true
-        schema:
-          type: integer
-      responses:
-        '200':
-          description: OK
-          headers:
-            X-API-Revision:
-              description: API Revision
-              schema:
-                type: string
-              required: true
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: object
-                    properties:
-                      description:
-                        type: string
-                        description: Description
-                        maxLength: 500
-                      abbreviation:
-                        type: string
-                        description: Abbreviation
-                        maxLength: 35
-                      numeric_value:
-                        type: number
-                        description: Numeric Value
-                      notes:
-                        type: string
-                        description: Notes
-                      sort_key:
-                        type: integer
-                        description: Sort Key
-                      scale_id:
-                        type: integer
-                        description: Scale
-                      scale_description:
-                        type: string
-                        description: Description
-                        maxLength: 200
-                    required:
-                    - id
-                    - description
-                    - abbreviation
-                    - numeric_value
-                    - notes
-                    - sort_key
-                    - scale_id
-                    - scale_description
-                  value_lists:
-                    type: array
-                    description: Present only with header `X-API-Value-Lists = include`
-                    readOnly: true
-                    items:
-                      type: object
-                    maxItems: 0
-                required:
-                - data
-        4XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-        5XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-      security:
-      - access_token:
-        - academics.rubric_scale_levels:read
-    patch:
-      tags:
-      - 'Academics: Rubric Scales - Levels'
-      summary: 'Update Academics: Rubric Scales - Levels'
-      description: 'Default criteria:
-
-
-        - `id` not equal to 0'
-      operationId: update_academics_rubric_scales_levels
-      parameters:
-      - name: id
-        in: path
-        description: ID
-        required: true
-        schema:
-          type: integer
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                data:
-                  type: object
-                  properties:
-                    description:
-                      type: string
-                      description: Description
-                      maxLength: 500
-                    abbreviation:
-                      type: string
-                      description: Abbreviation
-                      maxLength: 35
-                    numeric_value:
-                      type: number
-                      description: Numeric Value
-                    notes:
-                      type: string
-                      description: Notes
-                    sort_key:
-                      type: integer
-                      description: Sort Key
-                    scale_id:
-                      type: integer
-                      description: Scale
-                    scale_description:
-                      type: string
-                      description: Description
-                      maxLength: 200
-              required:
-              - data
-      responses:
-        '204':
-          description: No Content
-          headers:
-            X-API-Revision:
-              description: API Revision
-              schema:
-                type: string
-              required: true
-        4XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-        5XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-      security:
-      - access_token:
-        - academics.rubric_scale_levels:update
   /admission/relatives/{relative_id}/relationships:
     post:
       tags:
@@ -23124,6 +22914,104 @@ paths:
       security:
       - access_token:
         - academics.rubric_criteria:list
+  /academics/rubric_scale_levels/{id}:
+    patch:
+      tags:
+      - 'Academics: Rubric Scales - Levels'
+      summary: 'Update Academics: Rubric Scales - Levels'
+      description: 'Default criteria:
+
+
+        - `id` not equal to 0'
+      operationId: update_academics_rubric_scales_levels
+      parameters:
+      - name: id
+        in: path
+        description: ID
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    description:
+                      type: string
+                      description: Description
+                      maxLength: 500
+                    abbreviation:
+                      type: string
+                      description: Abbreviation
+                      maxLength: 35
+                    numeric_value:
+                      type: number
+                      description: Numeric Value
+                    notes:
+                      type: string
+                      description: Notes
+                    sort_key:
+                      type: integer
+                      description: Sort Key
+                    scale_id:
+                      type: integer
+                      description: Scale
+                    scale_description:
+                      type: string
+                      description: Description
+                      maxLength: 200
+              required:
+              - data
+      responses:
+        '204':
+          description: No Content
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - academics.rubric_scale_levels:update
   /academics/rubrics:
     post:
       tags:
@@ -59989,134 +59877,6 @@ paths:
       - access_token:
         - exams.qualifications:read
   /exams/sessions:
-    post:
-      tags:
-      - 'Exams: Sessions'
-      summary: 'Create Exams: Sessions'
-      description: "Default Sorting:\r\n1) `date` (asc)\r\n2) `start_time` (asc)\n\nDefault criteria:\n\n- `id_not` not equal to 0"
-      operationId: create_exams_sessions
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                data:
-                  type: object
-                  properties:
-                    description:
-                      type: string
-                      description: Description
-                      maxLength: 100
-                    date:
-                      type: string
-                      format: date
-                      description: Date
-                    start_time:
-                      type: string
-                      format: time-local
-                      description: Start Time
-                    end_time:
-                      type: string
-                      format: time-local
-                      description: End Time
-                    room:
-                      type: string
-                      description: Room
-                      readOnly: true
-                    room_id:
-                      type: integer
-                      description: Room ID
-                    number_of_seats:
-                      type: integer
-                      description: Number of Seats
-                    seat_prefix:
-                      type: string
-                      description: 'Seat Prefix
-
-
-                        Prepend the provided text to the seat number when seats are created in bulk.
-
-
-
-
-                        For example, enter &quot;Seat &quot; for &quot;Seat 1&quot;, &quot;Seat 2&quot;, etc. Make sure to include a trailing space or other separator if desired.
-
-
-
-
-                        Note: This will only work when creating new seats in conjunction with the Number of Seats field.'
-                      maxLength: 15
-                    has_proctor_assigned:
-                      type: boolean
-                      description: Has Proctor Assigned?
-                      readOnly: true
-                  required:
-                  - description
-                  - date
-                  - start_time
-                  - end_time
-                  - room_id
-              required:
-              - data
-      responses:
-        '201':
-          description: Created
-          headers:
-            X-API-Revision:
-              description: API Revision
-              schema:
-                type: string
-              required: true
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: object
-                    properties: {}
-                    required:
-                    - id
-                required:
-                - data
-        4XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-        5XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-      security:
-      - access_token:
-        - exams.sessions:create
     get:
       tags:
       - 'Exams: Sessions'
@@ -60346,6 +60106,133 @@ paths:
       security:
       - access_token:
         - exams.sessions:list
+    post:
+      tags:
+      - 'Exams: Sessions'
+      summary: 'Create Exams: Sessions'
+      description: "Default Sorting:\r\n1) `date` (asc)\r\n2) `start_time` (asc)\n\nDefault criteria:\n\n- `id_not` not equal to 0"
+      operationId: create_exams_sessions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    description:
+                      type: string
+                      description: Description
+                      maxLength: 100
+                    date:
+                      type: string
+                      format: date
+                      description: Date
+                    start_time:
+                      type: string
+                      format: time-local
+                      description: Start Time
+                    end_time:
+                      type: string
+                      format: time-local
+                      description: End Time
+                    room:
+                      type: string
+                      description: Room
+                      readOnly: true
+                    room_id:
+                      type: integer
+                      description: Room ID
+                    number_of_seats:
+                      type: integer
+                      description: Number of Seats
+                    seat_prefix:
+                      type: string
+                      description: 'Seat Prefix
+
+
+                        Prepend the provided text to the seat number when seats are created in bulk.
+
+
+
+
+                        For example, enter &quot;Seat &quot; for &quot;Seat 1&quot;, &quot;Seat 2&quot;, etc. Make sure to include a trailing space or other separator if desired.
+
+
+
+
+                        Note: This will only work when creating new seats in conjunction with the Number of Seats field.'
+                      maxLength: 15
+                    has_proctor_assigned:
+                      type: boolean
+                      description: Has Proctor Assigned?
+                      readOnly: true
+                  required:
+                  - description
+                  - date
+                  - start_time
+                  - end_time
+              required:
+              - data
+      responses:
+        '201':
+          description: Created
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties: {}
+                    required:
+                    - id
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - exams.sessions:create
   /exams/sessions/{id}:
     delete:
       tags:
@@ -63100,578 +62987,6 @@ paths:
       security:
       - access_token:
         - ancestral_affiliations:read
-  /cover/events:
-    get:
-      tags:
-      - 'Cover: Events'
-      summary: 'List Cover: Events'
-      description: "A cover event is one class meeting that a cover request needs covered. Events are created when a request is approved, so there's no create or delete.\r\n\r\nThe list returns events on or after the first day of the current week (\"calendar_date\"). Use on_or_after_calendar_date to see older ones. \"last_modified_date\" is UTC.\r\n\r\n\"start_time\" and \"end_time\" are when the cover teacher is needed: the earliest start and latest end of the event's class meetings, limited to the request's times and any override. They're null when the event covers no meetings. \"calendar_date\" is null on a few old events.\r\n\r\nApproving a request sets \"override_start_time\" and \"override_end_time\" on an event when the request covers only part of the class meeting.\r\n\r\nWhat happens when you write:\r\n- To publish an event, set \"published\" to true with \"covering_person_id\" set, or with \"cover_not_required\" true. Publishing with a cover teacher gives them access to the class\
-        \ for that day and sends the school's cover emails, if they have them turned on.\r\n- Once an event is published, only \"override_start_time\" and \"override_end_time\" can change, and changing them sends the cover emails if turned on. Set \"published\" to false to change anything else.\r\n- \"notes_for_cover\" and \"notes_from_cover\" are read-only.\r\n\r\nThese are rejected with a 400 and a message:\r\n- Publishing with nobody assigned while \"cover_not_required\" is false.\r\n- Changing anything but the override times on a published event.\n\nDefault criteria:\n\n- `on_or_after_calendar_date` greater than or equal to `{Current_Week_Begin_Date}`\n- `Cover Event ID` not equal to 0"
-      operationId: list_cover_events
-      parameters:
-      - name: cover_request_id
-        in: query
-        description: Cover Request ID
-        schema:
-          type: integer
-      - name: requesting_person_id
-        in: query
-        description: Requesting Person ID
-        schema:
-          type: integer
-      - name: internal_class_id
-        in: query
-        description: Internal Class ID
-        schema:
-          type: integer
-      - name: covering_person_id
-        in: query
-        description: Covering Person ID
-        schema:
-          type: integer
-      - name: cover_not_required
-        in: query
-        description: 'Cover Not Required
-
-
-          Must be enabled in order to publish a Cover Event with no Covering Person selected.'
-        schema:
-          type: boolean
-      - name: published
-        in: query
-        description: Published
-        schema:
-          type: boolean
-      - name: on_or_before_calendar_date
-        in: query
-        description: Cover Date
-        schema:
-          type: string
-          format: date-time
-      - name: on_or_after_calendar_date
-        in: query
-        description: Cover Date
-        schema:
-          type: string
-          format: date-time
-      - name: on_or_before_last_modified_date
-        in: query
-        description: Last Modified Date
-        schema:
-          type: string
-          format: date-time
-      - name: on_or_after_last_modified_date
-        in: query
-        description: Last Modified Date
-        schema:
-          type: string
-          format: date-time
-      responses:
-        '200':
-          description: OK
-          headers:
-            X-API-Revision:
-              description: API Revision
-              schema:
-                type: string
-              required: true
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                        cover_request_id:
-                          type: integer
-                          description: Cover Request ID
-                          readOnly: true
-                        requesting_person_id:
-                          type: integer
-                          description: Requesting Person ID
-                          readOnly: true
-                        requesting_person_name:
-                          type: string
-                          description: Full Name (Null for None)
-                          readOnly: true
-                        internal_class_id:
-                          type: integer
-                          description: Internal Class ID
-                          readOnly: true
-                        class:
-                          type: object
-                          properties:
-                            description:
-                              type: string
-                              description: Description
-                              readOnly: true
-                              maxLength: 80
-                          required:
-                          - id
-                          - description
-                          readOnly: true
-                        calendar_date:
-                          type: string
-                          format: date-time
-                          description: Cover Date
-                          readOnly: true
-                        start_time:
-                          type: string
-                          format: time-local
-                          description: Covered Start Time
-                          readOnly: true
-                        end_time:
-                          type: string
-                          format: time-local
-                          description: Covered End Time
-                          readOnly: true
-                        override_start_time:
-                          type: string
-                          format: time-local
-                          description: Override Start Time
-                        override_end_time:
-                          type: string
-                          format: time-local
-                          description: Override End Time
-                        covering_person_id:
-                          type: integer
-                          description: Covering Person ID
-                        covering_person_name:
-                          type: string
-                          description: Full Name (Null for None)
-                          readOnly: true
-                        cover_not_required:
-                          type: boolean
-                          description: 'Cover Not Required
-
-
-                            Must be enabled in order to publish a Cover Event with no Covering Person selected.'
-                        published:
-                          type: boolean
-                          description: Published
-                        has_lesson_plan:
-                          type: boolean
-                          description: Has Lesson Plan
-                          readOnly: true
-                        notes_for_cover:
-                          type: string
-                          description: Notes by Teacher
-                          readOnly: true
-                        notes_from_cover:
-                          type: string
-                          description: Notes by Cover
-                          readOnly: true
-                        last_modified_date:
-                          type: string
-                          format: date-time
-                          description: Last Modified Date
-                          readOnly: true
-                      required:
-                      - id
-                      - cover_request_id
-                      - requesting_person_id
-                      - requesting_person_name
-                      - internal_class_id
-                      - class
-                      - calendar_date
-                      - start_time
-                      - end_time
-                      - override_start_time
-                      - override_end_time
-                      - covering_person_id
-                      - covering_person_name
-                      - cover_not_required
-                      - published
-                      - has_lesson_plan
-                      - notes_for_cover
-                      - notes_from_cover
-                      - last_modified_date
-                  value_lists:
-                    type: array
-                    description: Present only with header `X-API-Value-Lists = include`
-                    readOnly: true
-                    items:
-                      type: object
-                    maxItems: 0
-                required:
-                - data
-        4XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-        5XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-      security:
-      - access_token:
-        - cover.events:list
-  /cover/events/{id}:
-    get:
-      tags:
-      - 'Cover: Events'
-      summary: 'Read Cover: Events'
-      description: "A cover event is one class meeting that a cover request needs covered. Events are created when a request is approved, so there's no create or delete.\r\n\r\nThe list returns events on or after the first day of the current week (\"calendar_date\"). Use on_or_after_calendar_date to see older ones. \"last_modified_date\" is UTC.\r\n\r\n\"start_time\" and \"end_time\" are when the cover teacher is needed: the earliest start and latest end of the event's class meetings, limited to the request's times and any override. They're null when the event covers no meetings. \"calendar_date\" is null on a few old events.\r\n\r\nApproving a request sets \"override_start_time\" and \"override_end_time\" on an event when the request covers only part of the class meeting.\r\n\r\nWhat happens when you write:\r\n- To publish an event, set \"published\" to true with \"covering_person_id\" set, or with \"cover_not_required\" true. Publishing with a cover teacher gives them access to the class\
-        \ for that day and sends the school's cover emails, if they have them turned on.\r\n- Once an event is published, only \"override_start_time\" and \"override_end_time\" can change, and changing them sends the cover emails if turned on. Set \"published\" to false to change anything else.\r\n- \"notes_for_cover\" and \"notes_from_cover\" are read-only.\r\n\r\nThese are rejected with a 400 and a message:\r\n- Publishing with nobody assigned while \"cover_not_required\" is false.\r\n- Changing anything but the override times on a published event.\n\nDefault criteria:\n\n- `on_or_after_calendar_date` greater than or equal to `{Current_Week_Begin_Date}`\n- `Cover Event ID` not equal to 0"
-      operationId: read_cover_events
-      parameters:
-      - name: id
-        in: path
-        description: Cover Event ID
-        required: true
-        schema:
-          type: integer
-      responses:
-        '200':
-          description: OK
-          headers:
-            X-API-Revision:
-              description: API Revision
-              schema:
-                type: string
-              required: true
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: object
-                    properties:
-                      cover_request_id:
-                        type: integer
-                        description: Cover Request ID
-                        readOnly: true
-                      requesting_person_id:
-                        type: integer
-                        description: Requesting Person ID
-                        readOnly: true
-                      requesting_person_name:
-                        type: string
-                        description: Full Name (Null for None)
-                        readOnly: true
-                      internal_class_id:
-                        type: integer
-                        description: Internal Class ID
-                        readOnly: true
-                      class:
-                        type: object
-                        properties:
-                          description:
-                            type: string
-                            description: Description
-                            readOnly: true
-                            maxLength: 80
-                        required:
-                        - id
-                        - description
-                        readOnly: true
-                      calendar_date:
-                        type: string
-                        format: date-time
-                        description: Cover Date
-                        readOnly: true
-                      start_time:
-                        type: string
-                        format: time-local
-                        description: Covered Start Time
-                        readOnly: true
-                      end_time:
-                        type: string
-                        format: time-local
-                        description: Covered End Time
-                        readOnly: true
-                      override_start_time:
-                        type: string
-                        format: time-local
-                        description: Override Start Time
-                      override_end_time:
-                        type: string
-                        format: time-local
-                        description: Override End Time
-                      covering_person_id:
-                        type: integer
-                        description: Covering Person ID
-                      covering_person_name:
-                        type: string
-                        description: Full Name (Null for None)
-                        readOnly: true
-                      cover_not_required:
-                        type: boolean
-                        description: 'Cover Not Required
-
-
-                          Must be enabled in order to publish a Cover Event with no Covering Person selected.'
-                      published:
-                        type: boolean
-                        description: Published
-                      has_lesson_plan:
-                        type: boolean
-                        description: Has Lesson Plan
-                        readOnly: true
-                      notes_for_cover:
-                        type: string
-                        description: Notes by Teacher
-                        readOnly: true
-                      notes_from_cover:
-                        type: string
-                        description: Notes by Cover
-                        readOnly: true
-                      last_modified_date:
-                        type: string
-                        format: date-time
-                        description: Last Modified Date
-                        readOnly: true
-                    required:
-                    - id
-                    - cover_request_id
-                    - requesting_person_id
-                    - requesting_person_name
-                    - internal_class_id
-                    - class
-                    - calendar_date
-                    - start_time
-                    - end_time
-                    - override_start_time
-                    - override_end_time
-                    - covering_person_id
-                    - covering_person_name
-                    - cover_not_required
-                    - published
-                    - has_lesson_plan
-                    - notes_for_cover
-                    - notes_from_cover
-                    - last_modified_date
-                  value_lists:
-                    type: array
-                    description: Present only with header `X-API-Value-Lists = include`
-                    readOnly: true
-                    items:
-                      type: object
-                    maxItems: 0
-                required:
-                - data
-        4XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-        5XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-      security:
-      - access_token:
-        - cover.events:read
-    patch:
-      tags:
-      - 'Cover: Events'
-      summary: 'Update Cover: Events'
-      description: "A cover event is one class meeting that a cover request needs covered. Events are created when a request is approved, so there's no create or delete.\r\n\r\nThe list returns events on or after the first day of the current week (\"calendar_date\"). Use on_or_after_calendar_date to see older ones. \"last_modified_date\" is UTC.\r\n\r\n\"start_time\" and \"end_time\" are when the cover teacher is needed: the earliest start and latest end of the event's class meetings, limited to the request's times and any override. They're null when the event covers no meetings. \"calendar_date\" is null on a few old events.\r\n\r\nApproving a request sets \"override_start_time\" and \"override_end_time\" on an event when the request covers only part of the class meeting.\r\n\r\nWhat happens when you write:\r\n- To publish an event, set \"published\" to true with \"covering_person_id\" set, or with \"cover_not_required\" true. Publishing with a cover teacher gives them access to the class\
-        \ for that day and sends the school's cover emails, if they have them turned on.\r\n- Once an event is published, only \"override_start_time\" and \"override_end_time\" can change, and changing them sends the cover emails if turned on. Set \"published\" to false to change anything else.\r\n- \"notes_for_cover\" and \"notes_from_cover\" are read-only.\r\n\r\nThese are rejected with a 400 and a message:\r\n- Publishing with nobody assigned while \"cover_not_required\" is false.\r\n- Changing anything but the override times on a published event.\n\nDefault criteria:\n\n- `on_or_after_calendar_date` greater than or equal to `{Current_Week_Begin_Date}`\n- `Cover Event ID` not equal to 0"
-      operationId: update_cover_events
-      parameters:
-      - name: id
-        in: path
-        description: Cover Event ID
-        required: true
-        schema:
-          type: integer
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                data:
-                  type: object
-                  properties:
-                    cover_request_id:
-                      type: integer
-                      description: Cover Request ID
-                      readOnly: true
-                    requesting_person_id:
-                      type: integer
-                      description: Requesting Person ID
-                      readOnly: true
-                    requesting_person_name:
-                      type: string
-                      description: Full Name (Null for None)
-                      readOnly: true
-                    internal_class_id:
-                      type: integer
-                      description: Internal Class ID
-                      readOnly: true
-                    class:
-                      type: object
-                      properties:
-                        description:
-                          type: string
-                          description: Description
-                          readOnly: true
-                          maxLength: 80
-                      required:
-                      - id
-                      - description
-                      readOnly: true
-                    calendar_date:
-                      type: string
-                      format: date-time
-                      description: Cover Date
-                      readOnly: true
-                    start_time:
-                      type: string
-                      format: time-local
-                      description: Covered Start Time
-                      readOnly: true
-                    end_time:
-                      type: string
-                      format: time-local
-                      description: Covered End Time
-                      readOnly: true
-                    override_start_time:
-                      type: string
-                      format: time-local
-                      description: Override Start Time
-                    override_end_time:
-                      type: string
-                      format: time-local
-                      description: Override End Time
-                    covering_person_id:
-                      type: integer
-                      description: Covering Person ID
-                    covering_person_name:
-                      type: string
-                      description: Full Name (Null for None)
-                      readOnly: true
-                    cover_not_required:
-                      type: boolean
-                      description: 'Cover Not Required
-
-
-                        Must be enabled in order to publish a Cover Event with no Covering Person selected.'
-                    published:
-                      type: boolean
-                      description: Published
-                    has_lesson_plan:
-                      type: boolean
-                      description: Has Lesson Plan
-                      readOnly: true
-                    notes_for_cover:
-                      type: string
-                      description: Notes by Teacher
-                      readOnly: true
-                    notes_from_cover:
-                      type: string
-                      description: Notes by Cover
-                      readOnly: true
-                    last_modified_date:
-                      type: string
-                      format: date-time
-                      description: Last Modified Date
-                      readOnly: true
-              required:
-              - data
-      responses:
-        '204':
-          description: No Content
-          headers:
-            X-API-Revision:
-              description: API Revision
-              schema:
-                type: string
-              required: true
-        4XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-        5XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-      security:
-      - access_token:
-        - cover.events:update
   /cover/requests:
     post:
       tags:
@@ -64982,6 +64297,578 @@ paths:
       security:
       - access_token:
         - cover.requests.affected_classes:list
+  /cover/events:
+    get:
+      tags:
+      - 'Cover: Events'
+      summary: 'List Cover: Events'
+      description: "A cover event is one class meeting that a cover request needs covered. Events are created when a request is approved, so there's no create or delete.\r\n\r\nThe list returns events on or after the first day of the current week (\"calendar_date\"). Use on_or_after_calendar_date to see older ones. \"last_modified_date\" is UTC.\r\n\r\n\"start_time\" and \"end_time\" are when the cover teacher is needed: the earliest start and latest end of the event's class meetings, limited to the request's times and any override. They're null when the event covers no meetings. \"calendar_date\" is null on a few old events.\r\n\r\nApproving a request sets \"override_start_time\" and \"override_end_time\" on an event when the request covers only part of the class meeting.\r\n\r\nWhat happens when you write:\r\n- To publish an event, set \"published\" to true with \"covering_person_id\" set, or with \"cover_not_required\" true. Publishing with a cover teacher gives them access to the class\
+        \ for that day and sends the school's cover emails, if they have them turned on.\r\n- Once an event is published, only \"override_start_time\" and \"override_end_time\" can change, and changing them sends the cover emails if turned on. Set \"published\" to false to change anything else.\r\n- \"notes_for_cover\" and \"notes_from_cover\" are read-only.\r\n\r\nThese are rejected with a 400 and a message:\r\n- Publishing with nobody assigned while \"cover_not_required\" is false.\r\n- Changing anything but the override times on a published event.\n\nDefault criteria:\n\n- `on_or_after_calendar_date` greater than or equal to `{Current_Week_Begin_Date}`\n- `Cover Event ID` not equal to 0"
+      operationId: list_cover_events
+      parameters:
+      - name: cover_request_id
+        in: query
+        description: Cover Request ID
+        schema:
+          type: integer
+      - name: requesting_person_id
+        in: query
+        description: Requesting Person ID
+        schema:
+          type: integer
+      - name: internal_class_id
+        in: query
+        description: Internal Class ID
+        schema:
+          type: integer
+      - name: covering_person_id
+        in: query
+        description: Covering Person ID
+        schema:
+          type: integer
+      - name: cover_not_required
+        in: query
+        description: 'Cover Not Required
+
+
+          Must be enabled in order to publish a Cover Event with no Covering Person selected.'
+        schema:
+          type: boolean
+      - name: published
+        in: query
+        description: Published
+        schema:
+          type: boolean
+      - name: on_or_before_calendar_date
+        in: query
+        description: Cover Date
+        schema:
+          type: string
+          format: date
+      - name: on_or_after_calendar_date
+        in: query
+        description: Cover Date
+        schema:
+          type: string
+          format: date
+      - name: on_or_before_last_modified_date
+        in: query
+        description: Last Modified Date
+        schema:
+          type: string
+          format: date-time
+      - name: on_or_after_last_modified_date
+        in: query
+        description: Last Modified Date
+        schema:
+          type: string
+          format: date-time
+      responses:
+        '200':
+          description: OK
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        cover_request_id:
+                          type: integer
+                          description: Cover Request ID
+                          readOnly: true
+                        requesting_person_id:
+                          type: integer
+                          description: Requesting Person ID
+                          readOnly: true
+                        requesting_person_name:
+                          type: string
+                          description: Full Name (Null for None)
+                          readOnly: true
+                        internal_class_id:
+                          type: integer
+                          description: Internal Class ID
+                          readOnly: true
+                        class:
+                          type: object
+                          properties:
+                            description:
+                              type: string
+                              description: Description
+                              readOnly: true
+                              maxLength: 80
+                          required:
+                          - id
+                          - description
+                          readOnly: true
+                        calendar_date:
+                          type: string
+                          format: date
+                          description: Cover Date
+                          readOnly: true
+                        start_time:
+                          type: string
+                          format: time-local
+                          description: Covered Start Time
+                          readOnly: true
+                        end_time:
+                          type: string
+                          format: time-local
+                          description: Covered End Time
+                          readOnly: true
+                        override_start_time:
+                          type: string
+                          format: time-local
+                          description: Override Start Time
+                        override_end_time:
+                          type: string
+                          format: time-local
+                          description: Override End Time
+                        covering_person_id:
+                          type: integer
+                          description: Covering Person ID
+                        covering_person_name:
+                          type: string
+                          description: Full Name (Null for None)
+                          readOnly: true
+                        cover_not_required:
+                          type: boolean
+                          description: 'Cover Not Required
+
+
+                            Must be enabled in order to publish a Cover Event with no Covering Person selected.'
+                        published:
+                          type: boolean
+                          description: Published
+                        has_lesson_plan:
+                          type: boolean
+                          description: Has Lesson Plan
+                          readOnly: true
+                        notes_for_cover:
+                          type: string
+                          description: Notes by Teacher
+                          readOnly: true
+                        notes_from_cover:
+                          type: string
+                          description: Notes by Cover
+                          readOnly: true
+                        last_modified_date:
+                          type: string
+                          format: date-time
+                          description: Last Modified Date
+                          readOnly: true
+                      required:
+                      - id
+                      - cover_request_id
+                      - requesting_person_id
+                      - requesting_person_name
+                      - internal_class_id
+                      - class
+                      - calendar_date
+                      - start_time
+                      - end_time
+                      - override_start_time
+                      - override_end_time
+                      - covering_person_id
+                      - covering_person_name
+                      - cover_not_required
+                      - published
+                      - has_lesson_plan
+                      - notes_for_cover
+                      - notes_from_cover
+                      - last_modified_date
+                  value_lists:
+                    type: array
+                    description: Present only with header `X-API-Value-Lists = include`
+                    readOnly: true
+                    items:
+                      type: object
+                    maxItems: 0
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - cover.events:list
+  /cover/events/{id}:
+    get:
+      tags:
+      - 'Cover: Events'
+      summary: 'Read Cover: Events'
+      description: "A cover event is one class meeting that a cover request needs covered. Events are created when a request is approved, so there's no create or delete.\r\n\r\nThe list returns events on or after the first day of the current week (\"calendar_date\"). Use on_or_after_calendar_date to see older ones. \"last_modified_date\" is UTC.\r\n\r\n\"start_time\" and \"end_time\" are when the cover teacher is needed: the earliest start and latest end of the event's class meetings, limited to the request's times and any override. They're null when the event covers no meetings. \"calendar_date\" is null on a few old events.\r\n\r\nApproving a request sets \"override_start_time\" and \"override_end_time\" on an event when the request covers only part of the class meeting.\r\n\r\nWhat happens when you write:\r\n- To publish an event, set \"published\" to true with \"covering_person_id\" set, or with \"cover_not_required\" true. Publishing with a cover teacher gives them access to the class\
+        \ for that day and sends the school's cover emails, if they have them turned on.\r\n- Once an event is published, only \"override_start_time\" and \"override_end_time\" can change, and changing them sends the cover emails if turned on. Set \"published\" to false to change anything else.\r\n- \"notes_for_cover\" and \"notes_from_cover\" are read-only.\r\n\r\nThese are rejected with a 400 and a message:\r\n- Publishing with nobody assigned while \"cover_not_required\" is false.\r\n- Changing anything but the override times on a published event.\n\nDefault criteria:\n\n- `on_or_after_calendar_date` greater than or equal to `{Current_Week_Begin_Date}`\n- `Cover Event ID` not equal to 0"
+      operationId: read_cover_events
+      parameters:
+      - name: id
+        in: path
+        description: Cover Event ID
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      cover_request_id:
+                        type: integer
+                        description: Cover Request ID
+                        readOnly: true
+                      requesting_person_id:
+                        type: integer
+                        description: Requesting Person ID
+                        readOnly: true
+                      requesting_person_name:
+                        type: string
+                        description: Full Name (Null for None)
+                        readOnly: true
+                      internal_class_id:
+                        type: integer
+                        description: Internal Class ID
+                        readOnly: true
+                      class:
+                        type: object
+                        properties:
+                          description:
+                            type: string
+                            description: Description
+                            readOnly: true
+                            maxLength: 80
+                        required:
+                        - id
+                        - description
+                        readOnly: true
+                      calendar_date:
+                        type: string
+                        format: date
+                        description: Cover Date
+                        readOnly: true
+                      start_time:
+                        type: string
+                        format: time-local
+                        description: Covered Start Time
+                        readOnly: true
+                      end_time:
+                        type: string
+                        format: time-local
+                        description: Covered End Time
+                        readOnly: true
+                      override_start_time:
+                        type: string
+                        format: time-local
+                        description: Override Start Time
+                      override_end_time:
+                        type: string
+                        format: time-local
+                        description: Override End Time
+                      covering_person_id:
+                        type: integer
+                        description: Covering Person ID
+                      covering_person_name:
+                        type: string
+                        description: Full Name (Null for None)
+                        readOnly: true
+                      cover_not_required:
+                        type: boolean
+                        description: 'Cover Not Required
+
+
+                          Must be enabled in order to publish a Cover Event with no Covering Person selected.'
+                      published:
+                        type: boolean
+                        description: Published
+                      has_lesson_plan:
+                        type: boolean
+                        description: Has Lesson Plan
+                        readOnly: true
+                      notes_for_cover:
+                        type: string
+                        description: Notes by Teacher
+                        readOnly: true
+                      notes_from_cover:
+                        type: string
+                        description: Notes by Cover
+                        readOnly: true
+                      last_modified_date:
+                        type: string
+                        format: date-time
+                        description: Last Modified Date
+                        readOnly: true
+                    required:
+                    - id
+                    - cover_request_id
+                    - requesting_person_id
+                    - requesting_person_name
+                    - internal_class_id
+                    - class
+                    - calendar_date
+                    - start_time
+                    - end_time
+                    - override_start_time
+                    - override_end_time
+                    - covering_person_id
+                    - covering_person_name
+                    - cover_not_required
+                    - published
+                    - has_lesson_plan
+                    - notes_for_cover
+                    - notes_from_cover
+                    - last_modified_date
+                  value_lists:
+                    type: array
+                    description: Present only with header `X-API-Value-Lists = include`
+                    readOnly: true
+                    items:
+                      type: object
+                    maxItems: 0
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - cover.events:read
+    patch:
+      tags:
+      - 'Cover: Events'
+      summary: 'Update Cover: Events'
+      description: "A cover event is one class meeting that a cover request needs covered. Events are created when a request is approved, so there's no create or delete.\r\n\r\nThe list returns events on or after the first day of the current week (\"calendar_date\"). Use on_or_after_calendar_date to see older ones. \"last_modified_date\" is UTC.\r\n\r\n\"start_time\" and \"end_time\" are when the cover teacher is needed: the earliest start and latest end of the event's class meetings, limited to the request's times and any override. They're null when the event covers no meetings. \"calendar_date\" is null on a few old events.\r\n\r\nApproving a request sets \"override_start_time\" and \"override_end_time\" on an event when the request covers only part of the class meeting.\r\n\r\nWhat happens when you write:\r\n- To publish an event, set \"published\" to true with \"covering_person_id\" set, or with \"cover_not_required\" true. Publishing with a cover teacher gives them access to the class\
+        \ for that day and sends the school's cover emails, if they have them turned on.\r\n- Once an event is published, only \"override_start_time\" and \"override_end_time\" can change, and changing them sends the cover emails if turned on. Set \"published\" to false to change anything else.\r\n- \"notes_for_cover\" and \"notes_from_cover\" are read-only.\r\n\r\nThese are rejected with a 400 and a message:\r\n- Publishing with nobody assigned while \"cover_not_required\" is false.\r\n- Changing anything but the override times on a published event.\n\nDefault criteria:\n\n- `on_or_after_calendar_date` greater than or equal to `{Current_Week_Begin_Date}`\n- `Cover Event ID` not equal to 0"
+      operationId: update_cover_events
+      parameters:
+      - name: id
+        in: path
+        description: Cover Event ID
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    cover_request_id:
+                      type: integer
+                      description: Cover Request ID
+                      readOnly: true
+                    requesting_person_id:
+                      type: integer
+                      description: Requesting Person ID
+                      readOnly: true
+                    requesting_person_name:
+                      type: string
+                      description: Full Name (Null for None)
+                      readOnly: true
+                    internal_class_id:
+                      type: integer
+                      description: Internal Class ID
+                      readOnly: true
+                    class:
+                      type: object
+                      properties:
+                        description:
+                          type: string
+                          description: Description
+                          readOnly: true
+                          maxLength: 80
+                      required:
+                      - id
+                      - description
+                      readOnly: true
+                    calendar_date:
+                      type: string
+                      format: date
+                      description: Cover Date
+                      readOnly: true
+                    start_time:
+                      type: string
+                      format: time-local
+                      description: Covered Start Time
+                      readOnly: true
+                    end_time:
+                      type: string
+                      format: time-local
+                      description: Covered End Time
+                      readOnly: true
+                    override_start_time:
+                      type: string
+                      format: time-local
+                      description: Override Start Time
+                    override_end_time:
+                      type: string
+                      format: time-local
+                      description: Override End Time
+                    covering_person_id:
+                      type: integer
+                      description: Covering Person ID
+                    covering_person_name:
+                      type: string
+                      description: Full Name (Null for None)
+                      readOnly: true
+                    cover_not_required:
+                      type: boolean
+                      description: 'Cover Not Required
+
+
+                        Must be enabled in order to publish a Cover Event with no Covering Person selected.'
+                    published:
+                      type: boolean
+                      description: Published
+                    has_lesson_plan:
+                      type: boolean
+                      description: Has Lesson Plan
+                      readOnly: true
+                    notes_for_cover:
+                      type: string
+                      description: Notes by Teacher
+                      readOnly: true
+                    notes_from_cover:
+                      type: string
+                      description: Notes by Cover
+                      readOnly: true
+                    last_modified_date:
+                      type: string
+                      format: date-time
+                      description: Last Modified Date
+                      readOnly: true
+              required:
+              - data
+      responses:
+        '204':
+          description: No Content
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - cover.events:update
   /admissions/candidate_files:
     get:
       tags:
