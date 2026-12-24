@@ -5481,6 +5481,216 @@ paths:
       security:
       - access_token:
         - academics.rubric_scale_levels:list
+  /academics/rubric_scale_levels/{id}:
+    get:
+      tags:
+      - 'Academics: Rubric Scales - Levels'
+      summary: 'Read Academics: Rubric Scales - Levels'
+      description: 'Default criteria:
+
+
+        - `id` not equal to 0'
+      operationId: read_academics_rubric_scales_levels
+      parameters:
+      - name: id
+        in: path
+        description: ID
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      description:
+                        type: string
+                        description: Description
+                        maxLength: 500
+                      abbreviation:
+                        type: string
+                        description: Abbreviation
+                        maxLength: 35
+                      numeric_value:
+                        type: number
+                        description: Numeric Value
+                      notes:
+                        type: string
+                        description: Notes
+                      sort_key:
+                        type: integer
+                        description: Sort Key
+                      scale_id:
+                        type: integer
+                        description: Scale
+                      scale_description:
+                        type: string
+                        description: Description
+                        maxLength: 200
+                    required:
+                    - id
+                    - description
+                    - abbreviation
+                    - numeric_value
+                    - notes
+                    - sort_key
+                    - scale_id
+                    - scale_description
+                  value_lists:
+                    type: array
+                    description: Present only with header `X-API-Value-Lists = include`
+                    readOnly: true
+                    items:
+                      type: object
+                    maxItems: 0
+                required:
+                - data
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - academics.rubric_scale_levels:read
+    patch:
+      tags:
+      - 'Academics: Rubric Scales - Levels'
+      summary: 'Update Academics: Rubric Scales - Levels'
+      description: 'Default criteria:
+
+
+        - `id` not equal to 0'
+      operationId: update_academics_rubric_scales_levels
+      parameters:
+      - name: id
+        in: path
+        description: ID
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    description:
+                      type: string
+                      description: Description
+                      maxLength: 500
+                    abbreviation:
+                      type: string
+                      description: Abbreviation
+                      maxLength: 35
+                    numeric_value:
+                      type: number
+                      description: Numeric Value
+                    notes:
+                      type: string
+                      description: Notes
+                    sort_key:
+                      type: integer
+                      description: Sort Key
+                    scale_id:
+                      type: integer
+                      description: Scale
+                    scale_description:
+                      type: string
+                      description: Description
+                      maxLength: 200
+              required:
+              - data
+      responses:
+        '204':
+          description: No Content
+          headers:
+            X-API-Revision:
+              description: API Revision
+              schema:
+                type: string
+              required: true
+        4XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+        5XX:
+          description: '> Note: Be sure to check the HTTP response code for these errors as well'
+          content:
+            application/json:
+              schema:
+                type: object
+                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
+                properties:
+                  error:
+                    type: string
+                    description: The description of the error
+                  error_id:
+                    type: string
+                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
+                required:
+                - error
+                - error_id
+      security:
+      - access_token:
+        - academics.rubric_scale_levels:update
   /admission/relatives/{relative_id}/relationships:
     post:
       tags:
@@ -22914,104 +23124,6 @@ paths:
       security:
       - access_token:
         - academics.rubric_criteria:list
-  /academics/rubric_scale_levels/{id}:
-    patch:
-      tags:
-      - 'Academics: Rubric Scales - Levels'
-      summary: 'Update Academics: Rubric Scales - Levels'
-      description: 'Default criteria:
-
-
-        - `id` not equal to 0'
-      operationId: update_academics_rubric_scales_levels
-      parameters:
-      - name: id
-        in: path
-        description: ID
-        required: true
-        schema:
-          type: integer
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                data:
-                  type: object
-                  properties:
-                    description:
-                      type: string
-                      description: Description
-                      maxLength: 500
-                    abbreviation:
-                      type: string
-                      description: Abbreviation
-                      maxLength: 35
-                    numeric_value:
-                      type: number
-                      description: Numeric Value
-                    notes:
-                      type: string
-                      description: Notes
-                    sort_key:
-                      type: integer
-                      description: Sort Key
-                    scale_id:
-                      type: integer
-                      description: Scale
-                    scale_description:
-                      type: string
-                      description: Description
-                      maxLength: 200
-              required:
-              - data
-      responses:
-        '204':
-          description: No Content
-          headers:
-            X-API-Revision:
-              description: API Revision
-              schema:
-                type: string
-              required: true
-        4XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-        5XX:
-          description: '> Note: Be sure to check the HTTP response code for these errors as well'
-          content:
-            application/json:
-              schema:
-                type: object
-                description: 'HTTP response codes describe the error type. See here for a list of HTTP response codes and their meanings: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'
-                properties:
-                  error:
-                    type: string
-                    description: The description of the error
-                  error_id:
-                    type: string
-                    description: A unique ID for this specific error. Please provide this error id when you ask for help with an error.
-                required:
-                - error
-                - error_id
-      security:
-      - access_token:
-        - academics.rubric_scale_levels:update
   /academics/rubrics:
     post:
       tags:
