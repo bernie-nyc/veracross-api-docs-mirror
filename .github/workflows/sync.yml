@@ -80,3 +80,5 @@ jobs:
 
       - name: Publish Wiki
         run: bash wiki_bootstrap.sh
+        env:
+          WIKI_TOKEN: ${{ secrets.GITHUB_TOKEN }}
