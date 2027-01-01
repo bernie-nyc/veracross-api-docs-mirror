@@ -38,6 +38,7 @@ echo "✓ wiki git repo is live"
 WIKI_URL="https://github.com/$REPO.wiki.git"
 if [ -n "${WIKI_TOKEN:-}" ]; then
   [ -n "${GITHUB_ACTIONS:-}" ] && echo "::add-mask::$WIKI_TOKEN"
+  echo "[debug] WIKI_TOKEN length: ${#WIKI_TOKEN}"
   WIKI_URL="https://x-access-token:***@github.com/$REPO.wiki.git"
 fi
 rm -rf /tmp/wiki_push

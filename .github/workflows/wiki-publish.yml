@@ -15,6 +15,10 @@ on:
       - 'wiki_bootstrap.sh'
       - '.github/workflows/sync.yml'
   workflow_dispatch: {}
+
+permissions:
+  contents: write
+
 jobs:
   publish:
     runs-on: ubuntu-latest
