@@ -61,6 +61,10 @@ paths:
                           type: string
                           description: Name
                           maxLength: 1000
+                        id:
+                          type: integer
+                          description: File ID
+                          readOnly: true
                         description:
                           type: string
                           description: Description (Text)
@@ -162,6 +166,10 @@ paths:
                       type: string
                       description: Name
                       maxLength: 1000
+                    id:
+                      type: integer
+                      description: File ID
+                      readOnly: true
                     description:
                       type: string
                       description: Description (Text)
@@ -193,7 +201,10 @@ paths:
                 properties:
                   data:
                     type: object
-                    properties: {}
+                    properties:
+                      id:
+                        type: integer
+                        description: File ID
                     required:
                     - id
                   upload_url:
@@ -270,6 +281,10 @@ paths:
                 data:
                   type: object
                   properties:
+                    id:
+                      type: integer
+                      description: File ID
+                      readOnly: true
                     person_id:
                       type: integer
                       description: Person ID
@@ -310,7 +325,10 @@ paths:
                 properties:
                   data:
                     type: object
-                    properties: {}
+                    properties:
+                      id:
+                        type: integer
+                        description: File ID
                     required:
                     - id
                   upload_url:
@@ -417,6 +435,10 @@ paths:
                     items:
                       type: object
                       properties:
+                        id:
+                          type: integer
+                          description: File ID
+                          readOnly: true
                         person_id:
                           type: integer
                           description: Person ID
@@ -482,6 +504,8 @@ paths:
                           items:
                             type: object
                             properties:
+                              id:
+                                type: string
                               description:
                                 type: string
                               category:
@@ -500,6 +524,8 @@ paths:
                           items:
                             type: object
                             properties:
+                              id:
+                                type: integer
                               description:
                                 type: string
                               sort_key:
@@ -670,6 +696,10 @@ paths:
                         type: string
                         description: Name
                         maxLength: 1000
+                      id:
+                        type: integer
+                        description: File ID
+                        readOnly: true
                       description:
                         type: string
                         description: Description (Text)
@@ -750,6 +780,10 @@ paths:
                 data:
                   type: object
                   properties:
+                    id:
+                      type: integer
+                      description: File ID
+                      readOnly: true
                     person_id:
                       type: integer
                       description: Person ID
@@ -776,7 +810,10 @@ paths:
                 properties:
                   data:
                     type: object
-                    properties: {}
+                    properties:
+                      id:
+                        type: integer
+                        description: File ID
                     required:
                     - id
                   upload_url:
@@ -870,6 +907,10 @@ paths:
                   data:
                     type: object
                     properties:
+                      id:
+                        type: integer
+                        description: File ID
+                        readOnly: true
                       person_id:
                         type: integer
                         description: Person ID
@@ -935,6 +976,8 @@ paths:
                           items:
                             type: object
                             properties:
+                              id:
+                                type: string
                               description:
                                 type: string
                               category:
@@ -953,6 +996,8 @@ paths:
                           items:
                             type: object
                             properties:
+                              id:
+                                type: integer
                               description:
                                 type: string
                               sort_key:
@@ -1038,6 +1083,10 @@ paths:
                   data:
                     type: object
                     properties:
+                      id:
+                        type: integer
+                        description: File ID
+                        readOnly: true
                       person_id:
                         type: integer
                         description: Person ID
@@ -1090,6 +1139,8 @@ paths:
                           items:
                             type: object
                             properties:
+                              id:
+                                type: string
                               description:
                                 type: string
                               category:
@@ -1108,6 +1159,8 @@ paths:
                           items:
                             type: object
                             properties:
+                              id:
+                                type: integer
                               description:
                                 type: string
                               sort_key:
@@ -1182,7 +1235,9 @@ components:
       properties:
         data:
           type: object
-          properties: {}
+          properties:
+            id:
+              type: integer
           required:
           - id
       required:

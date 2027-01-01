@@ -81,7 +81,8 @@ paths:
                 required:
                 - keys
               examples:
-              - key: Success
+              - id: cd932ecb3779a
+                key: Success
                 value:
                   keys:
                   - kty: RSA
@@ -190,7 +191,8 @@ paths:
                 - subject_types_supported
                 - id_token_signing_alg_values_supported
               examples:
-              - key: Success
+              - id: 621dda571ffd6
+                key: Success
                 value:
                   issuer: http://accounts.veracross.com/your-school
                   authorization_endpoint: http://accounts.veracross.com/your-school/oauth/authorize
@@ -289,20 +291,23 @@ paths:
               - client_id
               - client_secret
             examples:
-            - key: Client Credentials
+            - id: 6f1d3d23c7868
+              key: Client Credentials
               value:
                 grant_type: client_credentials
                 client_id: v3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4c
                 client_secret: v3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv
                 scope: example.object:list another.thing:create
-            - key: Authorization Code
+            - id: 454b16829bbc0
+              key: Authorization Code
               value:
                 grant_type: authorization_code
                 client_id: v3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4c
                 client_secret: v3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv
                 scope: sso
                 code: c0d3c0d3c0d3c0d3c0d3c0d3c0d3c0d3
-            - key: Refresh Token
+            - id: e129778a9b0ec
+              key: Refresh Token
               value:
                 grant_type: refresh_token
                 client_id: v3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4c
@@ -338,14 +343,16 @@ paths:
                 - scope
                 - token_type
               examples:
-              - key: Client Credentials
+              - id: b075e6b56c23c
+                key: Client Credentials
                 value:
                   access_token: v3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv
                   created_at: 1599229410
                   expires_in: 3600
                   scope: example.object:list another.thing:create
                   token_type: Bearer
-              - key: Authorization Code with `sso` scope
+              - id: 7d9a3b99f86bb
+                key: Authorization Code with `sso` scope
                 value:
                   access_token: v3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv
                   created_at: 1599229410
@@ -353,7 +360,8 @@ paths:
                   refresh_token: v3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv
                   scope: sso example.object:list another.thing:create
                   token_type: Bearer
-              - key: Authorization Code with `openid` scope
+              - id: 18b2d9abd3c97
+                key: Authorization Code with `openid` scope
                 value:
                   access_token: v3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv
                   created_at: 1599229410
@@ -362,7 +370,8 @@ paths:
                   scope: openid example.object:list another.thing:create
                   id_token: JwT0k3nJwT0k3nJwT0k3n.JwT0k3nJwT0k3nJwT0k3nJwT0k3nJwT0k3nJwT0k3n.JwT0k3nJwT0k3nJwT0k3n
                   token_type: Bearer
-              - key: Refresh Token
+              - id: 1433bb54f23e2
+                key: Refresh Token
                 value:
                   access_token: v3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv3r4cr0ssv
                   created_at: 1599229410
@@ -390,7 +399,8 @@ paths:
                 - error
                 - error_description
               examples:
-              - key: Error Example
+              - id: 0e215d143626c
+                key: Error Example
                 value:
                   error: invalid_request
                   error_description: 'Missing required parameter: grant_type.'
@@ -415,7 +425,8 @@ paths:
                 - error
                 - error_description
               examples:
-              - key: Error Example
+              - id: 2c699c8b8d9aa
+                key: Error Example
                 value:
                   error: invalid_client
                   error_description: The requested client id is unknown or unauthorized.
@@ -431,7 +442,8 @@ paths:
                 type: object
                 properties: {}
               examples:
-              - key: UnsupportedMediaType
+              - id: 3bdc8c6994182
+                key: UnsupportedMediaType
                 value: {}
   /oauth/revoke:
     post:
@@ -500,7 +512,8 @@ paths:
                 type: object
                 properties: {}
               examples:
-              - key: Success
+              - id: 380f634c43773
+                key: Success
                 value: {}
         '401':
           description: Unauthorized
@@ -522,7 +535,8 @@ paths:
                 - error
                 - error_description
               examples:
-              - key: Error Example
+              - id: 2c699c8b8d9aa
+                key: Error Example
                 value:
                   error: invalid_client
                   error_description: The requested client id is unknown or unauthorized.
@@ -538,7 +552,8 @@ paths:
                 type: object
                 properties: {}
               examples:
-              - key: UnsupportedMediaType
+              - id: 3bdc8c6994182
+                key: UnsupportedMediaType
                 value: {}
   /oauth/authorize:
     get:
@@ -685,7 +700,8 @@ paths:
                 - sub
                 - preferred_username
               examples:
-              - key: Success
+              - id: ae40734a5f613
+                key: Success
                 value:
                   sub: '1234'
                   preferred_username: john.doe
@@ -701,7 +717,8 @@ paths:
           content:
             application/json:
               examples:
-              - key: Unauthorized
+              - id: e630c5ed3dd60
+                key: Unauthorized
                 value: ''
         '403':
           description: 'Forbidden.
@@ -721,7 +738,8 @@ paths:
                 type: object
                 properties: {}
               examples:
-              - key: UnsupportedMediaType
+              - id: 3bdc8c6994182
+                key: UnsupportedMediaType
                 value: {}
   /oauth/introspect:
     post:
@@ -795,7 +813,8 @@ paths:
                 required:
                 - active
               examples:
-              - key: With valid access token
+              - id: 36ffda3db6053
+                key: With valid access token
                 value:
                   active: true
                   scope: example.object:list another.thing:create
@@ -803,7 +822,8 @@ paths:
                   token_type: Bearer
                   exp: 1600821466
                   iat: 1600817866
-              - key: With invalid token
+              - id: f6a1f9aa1ef9f
+                key: With invalid token
                 value:
                   active: false
         '401':
@@ -826,7 +846,8 @@ paths:
                 - error
                 - error_description
               examples:
-              - key: Error Example
+              - id: 2c699c8b8d9aa
+                key: Error Example
                 value:
                   error: invalid_client
                   error_description: The requested client id is unknown or unauthorized.
@@ -842,7 +863,8 @@ paths:
                 type: object
                 properties: {}
               examples:
-              - key: UnsupportedMediaType
+              - id: 3bdc8c6994182
+                key: UnsupportedMediaType
                 value: {}
 components:
   schemas:
