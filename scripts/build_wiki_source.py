@@ -194,7 +194,16 @@ def rewrite_links(text, srcdir, doc2slug, report):
             if c in doc2slug:
                 report["slug_links"] += 1
                 return f"]({doc2slug[c]})"
-        # 3) unresolvable docs/... link (full changelogs etc.) -> blob URL
+        # 3) last resort: unique-basename match across all docs (the mirror's
+        # file layout doesn't always mirror the site's folder structure —
+        # e.g. using-the-oneroster-api.md links bare access-tokens.md)
+        base = posixpath.basename(p)
+        if base.endswith(".md"):
+            matches = [c for c in doc2slug if posixpath.basename(c) == base]
+            if len(matches) == 1:
+                report["slug_links"] += 1
+                return f"]({doc2slug[matches[0]]})"
+        # 4) unresolvable docs/... link (full changelogs etc.) -> blob URL
         mm = re.search(r"(^|.*?)(docs/.+\.md)$", t)
         if mm:
             report["docs_blob"] += 1
