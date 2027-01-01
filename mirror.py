@@ -54,7 +54,10 @@ UA = "Mozilla/5.0 (compatible; astinus-mirror/1.0)"
 VERSION_HEADER = "Stoplight-Elements-Version: 4.31.0"
 
 # Stoplight-internal keys that must be stripped from emitted OpenAPI.
-STRIP_KEYS = {"id", "x-stoplight", "$schema", "style", "explicitProperties",
+# NOTE: "id" is NOT stripped — schemas legitimately carry properties named
+# `id` (e.g. every collection's item id), and clean() is recursive. Node-level
+# ids never enter the spec because operation assembly picks keys explicitly.
+STRIP_KEYS = {"x-stoplight", "$schema", "style", "explicitProperties",
               "encodings", "extensions"}
 
 

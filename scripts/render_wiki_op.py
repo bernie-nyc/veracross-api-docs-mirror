@@ -27,7 +27,9 @@ Rules encoded (from the committed pages):
 Usage:
   python3 render_wiki_op.py <spec.yaml> <METHOD> <path> <section>  > out.md
 """
-import sys, yaml
+import json
+import sys
+import yaml
 
 NAV = ("> [Home](Home) · [Concepts](General-Principles) · "
        "[Guides](Making-a-Data-API-Request) · [Diagrams](OAuth-SSO-Login-Flow) · "
@@ -39,9 +41,17 @@ FOOTER_OP = (f"*Auto-mirrored from [{SOURCE}]({SOURCE}). "
 
 
 # ---------------------------------------------------------------- type cells
+def _norm_type(t):
+    """OpenAPI 3.1 allows `type: [string, null]` (a list) — render as one cell."""
+    if isinstance(t, list):
+        return ", ".join(str(x) for x in t)
+    return t
+
+
 def _array_base(schema):
     items = schema.get("items", {})
     it = items.get("type") if isinstance(items, dict) else None
+    it = _norm_type(it)
     if it in ("object", None):
         return "array<object>"
     return f"array<{it}>"
@@ -51,7 +61,7 @@ def type_str(schema):
     """Full type cell for schema fields: base + max + read-only."""
     if not isinstance(schema, dict):
         return "object"
-    t = schema.get("type")
+    t = _norm_type(schema.get("type"))
     if t == "array":
         extras = []
         if schema.get("readOnly"):
@@ -71,7 +81,7 @@ def param_type(schema):
     """Plain type cell for parameters (no max / read-only)."""
     if not isinstance(schema, dict):
         return "object"
-    t = schema.get("type")
+    t = _norm_type(schema.get("type"))
     if t == "array":
         return _array_base(schema)
     return t or "object"
@@ -115,7 +125,9 @@ def _details(name, obj_schema, kind):
 
 
 def render_schema(schema):
-    """Top-level table + <details> for top-level object / array<object> fields."""
+    """Top-level table + <details> for top-level object / array<object> fields
+    that actually have properties. A nested schema with no properties gets NO
+    details block (the value_lists case: array of bare {type: object})."""
     if not isinstance(schema, dict) or not schema:
         return ""
     parts = [_field_table(schema)]
@@ -124,10 +136,12 @@ def render_schema(schema):
             continue
         t = s.get("type")
         if t == "object":
-            parts.append(_details(name, s, "nested object fields"))
+            if s.get("properties"):
+                parts.append(_details(name, s, "nested object fields"))
         elif t == "array":
             items = s.get("items", {})
-            if isinstance(items, dict) and items.get("type") == "object":
+            if (isinstance(items, dict) and items.get("type") == "object"
+                    and items.get("properties")):
                 parts.append(_details(name, items, "array item fields"))
     return "\n\n".join(parts)
 
@@ -149,10 +163,13 @@ def _is_collection(op):
 
 def derived_headers(section, method, op):
     if section == "Authorization API":
-        # Authorization API pages use Content-Type / Authorization headers.
-        # (Not regenerated in the current task; best-effort.)
-        return [{"name": "Content-Type", "schema": {"type": "string"}, "required": True,
-                 "description": "Needs to be `application/x-www-form-urlencoded`"}]
+        # Content-Type on the OAuth-flow endpoints (tagged OAuth, or carrying
+        # a request body); the OIDC discovery/config endpoints have none.
+        tags = op.get("tags") or []
+        if op.get("requestBody") or "OAuth" in tags:
+            return [{"name": "Content-Type", "schema": {"type": "string"}, "required": True,
+                     "description": "Needs to be `application/x-www-form-urlencoded`"}]
+        return []
     headers = []
     if _is_collection(op):
         headers.append({"name": "X-Page-Number", "schema": {"type": "integer"}, "required": False, "description": "Page number"})
@@ -178,9 +195,9 @@ def render_operation(spec, method, path, section):
     if desc:
         core += desc.replace("\r\n", "\n").rstrip("\n") + "\n\n\n"
 
-    # parameters: query, path (from spec), then derived header params
+    # parameters: path, query (from spec), then derived header params
     params = op.get("parameters", [])
-    for loc, label in (("query", "Query parameters:"), ("path", "Path parameters:")):
+    for loc, label in (("path", "Path parameters:"), ("query", "Query parameters:")):
         grp = [p for p in params if p.get("in") == loc]
         if grp:
             core += f"**{label}**\n\n{param_table(grp)}\n\n\n"
@@ -194,23 +211,54 @@ def render_operation(spec, method, path, section):
         core += "### Request body\n\n\n"
         for ct, media in (rb.get("content") or {}).items():
             core += f"**Content type:** `{ct}`\n\n\n"
-            core += render_schema(media.get("schema", {}))
+            sch = render_schema(media.get("schema", {})).rstrip("\n")
+            core += sch
+            examples = media.get("examples") or []
+            if examples:
+                chunks = ["Example:\n\n```json\n"
+                          + json.dumps(e, indent=2) + "\n```\n"
+                          for e in examples]
+                if sch:
+                    core += "\n\n"
+                core += "\n\n".join(chunks)
         core += "\n\n"
 
     # responses
     core += "### Responses\n\n\n"
     blocks = []
     for code, r in (op.get("responses") or {}).items():
-        rdesc = (r.get("description") or "").strip()
-        block = f"**{code}** — {rdesc}\n\n\n"
-        for hn, hv in (r.get("headers") or {}).items():
-            block += f"- `{hn}`: {desc_str((hv or {}).get('description'))}\n"
+        # internal newlines in a response description collapse to spaces
+        # ("Forbidden.\nThis happens..." renders as one line)
+        rdesc = " ".join((r.get("description") or "").split())
+        headers = r.get("headers") or {}
         content = r.get("content") or {}
-        if content:
-            block += "\n"
-            for ct, media in content.items():
-                block += f"Content type: `{ct}`\n\n\n"
-                block += render_schema(media.get("schema", {}))
+        block = f"**{code}** — {rdesc}"
+        if headers or content:
+            block += "\n\n\n"
+            if headers:
+                block += "\n".join(
+                    f"- `{hn}`: {desc_str((hv or {}).get('description'))}"
+                    for hn, hv in headers.items())
+            if content:
+                # header->content separator is a blank line; desc->content
+                # (no headers) relies on the block's own trailing newlines
+                block += "\n\n" if headers else "\n"
+                for ct, media in content.items():
+                    block += f"Content type: `{ct}`\n\n\n"
+                    sch = render_schema(media.get("schema", {})).rstrip("\n")
+                    block += sch
+                    examples = media.get("examples") or []
+                    if examples:
+                        chunks = ["Example:\n\n```json\n"
+                                  + json.dumps(e, indent=2) + "\n```\n"
+                                  for e in examples]
+                        if sch:
+                            block += "\n\n"
+                        block += "\n\n".join(chunks)
+        else:
+            # description-only block (e.g. HTML 200): sits two blank lines
+            # above the footer
+            block += "\n\n"
         blocks.append(block)
     core += "\n\n".join(blocks)
 
