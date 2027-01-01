@@ -12,7 +12,9 @@ on:
       - 'docs/**'
       - 'reference/**'
       - 'scripts/**'
+      - 'wiki_bootstrap.sh'
       - '.github/workflows/sync.yml'
+  workflow_dispatch: {}
 jobs:
   publish:
     runs-on: ubuntu-latest
